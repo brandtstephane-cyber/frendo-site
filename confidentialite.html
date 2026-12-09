@@ -15,8 +15,7 @@
   :root{
     --paper:#15171B; --ink:#E7E9ED; --muted:#8A9099; --border:#3A3F48;
     --surface:#1E2127; --title:#AAB1BB; --grid:rgba(255,255,255,.04);
-    /* Le vert de Frendo, identique à celui de l'application et des autres pages. */
-    --menthe:#17604F; --menthe-vif:#2E9C80; --accent:#2E9C80;
+    --accent:#4ECDC4;
   }
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
   body{
@@ -36,10 +35,10 @@
   header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;}
   header nav a{color:var(--muted);text-decoration:none;}
   header nav a:hover{color:var(--ink);}
-  .btn{display:inline-block;background:var(--menthe);color:#fff;padding:13px 26px;border-radius:999px;
+  .btn{display:inline-block;background:var(--ink);color:#15171B;padding:13px 26px;border-radius:999px;
        font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease;}
   .btn:hover{transform:translateY(-1px);}
-  .btn-clair{background:transparent;color:var(--ink);border:1.5px solid var(--menthe);}
+  .btn-clair{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
   h1{font-size:clamp(30px,6vw,46px);line-height:1.15;font-weight:600;letter-spacing:-.01em;}
   h2{font-size:clamp(21px,3.6vw,27px);font-weight:600;margin-bottom:14px;letter-spacing:-.005em;}
   h3{font-size:16px;font-weight:600;margin-bottom:5px;}
@@ -48,9 +47,9 @@
   section{padding:46px 0;border-top:1px solid var(--border);}
   section:first-of-type{border-top:none;}
   .grille{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:26px;}
-  .carte{background:var(--surface);border:1.5px solid var(--menthe);border-radius:16px;padding:20px;}
+  .carte{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;}
   .carte p{font-size:14px;color:var(--muted);}
-  .prix{background:var(--surface);border:1.5px solid var(--menthe);border-radius:20px;padding:30px;text-align:center;}
+  .prix{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px;text-align:center;}
   .prix .gros{font-size:54px;font-weight:600;letter-spacing:-.02em;line-height:1;}
   .prix .gros span{font-size:19px;font-weight:500;color:var(--muted);}
   table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;}
@@ -58,7 +57,7 @@
   td:last-child{text-align:right;font-weight:600;white-space:nowrap;}
   tr:last-child td{border-bottom:none;}
   .reseaux{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
-  .puce{border:1px solid var(--menthe);border-radius:999px;padding:7px 15px;font-size:14px;color:var(--muted);}
+  .puce{border:1px solid var(--border);border-radius:999px;padding:7px 15px;font-size:14px;color:var(--muted);}
   footer{padding:36px 0 56px;border-top:1px solid var(--border);margin-top:26px;font-size:13.5px;color:var(--muted);}
   footer a{color:var(--muted);}
   .doc h2{margin-top:34px;}
@@ -83,11 +82,10 @@
 
 <section><div class="wrap doc">
   <h1 class="serif" style="font-size:32px;margin-bottom:8px;">Politique de confidentialité</h1>
-  <p class="maj">Dernière mise à jour : 23 novembre 2026</p>
+  <p class="maj">Dernière mise à jour : 9 décembre 2026</p>
 
   <h2 class="serif">Qui traite vos données</h2>
-  <p>Frendo est un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse
-     (IDE CHE-354.505.188), responsable du traitement de vos données.
+  <p>Frendo est un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse.
      Pour toute question : <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>.</p>
 
   <h2 class="serif">Ce que nous collectons</h2>
@@ -101,14 +99,6 @@
     <li><strong>Ce que vous publiez</strong> : textes, photos, vidéos, et l'historique de vos envois.</li>
     <li><strong>Les messages, commentaires et avis</strong> que vos clients vous adressent sur vos réseaux,
         lus depuis ces réseaux pour vous permettre d'y répondre.</li>
-    <li><strong>Les accès aux boîtes mail que vous branchez</strong>, si vous choisissez de lire et
-        répondre à vos courriels depuis Frendo. Là, contrairement aux réseaux sociaux, votre fournisseur
-        de messagerie n'offre pas d'autorisation déléguée : il faut le mot de passe de la boîte. Il est
-        conservé chiffré, ne nous est jamais montré, et sert uniquement à relever et envoyer vos
-        messages. Vous pouvez débrancher une boîte à tout moment, ce qui l'efface aussitôt. Si votre
-        fournisseur propose un « mot de passe d'application » distinct de celui de votre compte,
-        préférez-le.</li>
-    <li><strong>Vos rendez-vous et rappels</strong>, si vous utilisez l'agenda.</li>
     <li><strong>La date de votre dernière connexion</strong>, qui sert à repérer les comptes abandonnés.</li>
   </ul>
   <p>Nous n'utilisons aucun traceur publicitaire et nous ne mesurons pas votre navigation.</p>
@@ -123,11 +113,6 @@
      Ces prestataires peuvent héberger les données en Europe ou aux États-Unis.
      <strong>Nous ne prétendons donc pas que vos données sont stockées en Suisse</strong> —
      la société est suisse, l'hébergement ne l'est pas. Les courriels de connexion partent via Resend.</p>
-  <p>Une précision qui mérite d'être dite franchement : les photos et vidéos que vous publiez sont
-     déposées dans un espace de stockage accessible par lien. Les réseaux sociaux l'exigent — ils vont
-     chercher votre image à cette adresse pour la publier. Ces adresses ne sont ni listées ni indexées,
-     mais quiconque connaîtrait l'adresse exacte d'un fichier pourrait l'ouvrir. Ne déposez dans Frendo
-     que ce que vous destinez à être publié.</p>
 
   <h2 class="serif">Combien de temps</h2>
   <p>Tant que votre compte existe. Si votre abonnement s'arrête, le compte se fige : plus rien n'est publié,
@@ -136,10 +121,57 @@
      Une seule connexion de votre part remet le compteur à zéro.</p>
 
   <h2 class="serif">Vos droits</h2>
-  <p>Vous pouvez à tout moment demander une copie de vos données ou leur correction, déconnecter vos
-     réseaux depuis l'application — ce qui retire immédiatement notre accès — et supprimer vous-même
-     votre compte entier depuis les réglages, sans passer par nous.
+  <p>Vous pouvez à tout moment demander une copie de vos données, leur correction ou leur suppression,
+     et déconnecter vos réseaux depuis l'application — ce qui retire immédiatement notre accès.
      Écrivez à <a href="mailto:contact@frendo.ch">contact@frendo.ch</a> ; nous répondons dans les trente jours.</p>
+
+  <h2 class="serif">Les données Google en particulier</h2>
+  <p>Cette section détaille le traitement des données issues des interfaces Google (YouTube Data API
+     et Google Business Profile API), conformément à la
+     <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">politique
+     de données utilisateur des services API de Google</a>, y compris ses exigences d'usage limité.</p>
+
+  <p><strong>Ce que Frendo consulte.</strong> Avec votre autorisation, et uniquement celle-ci :</p>
+  <ul>
+    <li>la <strong>liste de vos chaînes YouTube</strong> et leur nom, pour vous montrer sur quelle chaîne
+        vous êtes connecté et vous laisser choisir la bonne avant de publier ;</li>
+    <li>les <strong>vidéos que vous avez publiées depuis Frendo</strong> : leur identifiant et leur état,
+        pour afficher le lien et vous permettre de les retirer ;</li>
+    <li>la <strong>liste de vos fiches d'établissement Google</strong> et leur nom, pour vous laisser
+        choisir celles qui reçoivent vos publications ;</li>
+    <li>les <strong>publications et photos envoyées depuis Frendo</strong> sur ces fiches, ainsi que les
+        <strong>avis</strong> que vos clients y déposent, pour vous permettre d'y répondre.</li>
+  </ul>
+  <p>Frendo ne consulte rien d'autre : ni vos statistiques YouTube, ni vos commentaires, ni vos abonnés,
+     ni les vidéos que vous n'avez pas publiées par Frendo, ni aucune autre donnée de votre compte Google.</p>
+
+  <p><strong>À quoi elles servent.</strong> Uniquement à faire fonctionner ce que vous demandez :
+     publier, afficher l'état et le lien de vos publications, les retirer, et vous présenter les avis
+     à traiter. À rien d'autre. Jamais à de la publicité ciblée, jamais à du profilage, jamais à
+     l'évaluation d'une solvabilité.</p>
+
+  <p><strong>À qui elles sont transmises.</strong> À personne. Les données Google ne sont ni vendues,
+     ni louées, ni transmises à des courtiers en données, à des annonceurs ou à quelque tiers que ce soit.
+     Elles ne sont pas non plus envoyées à des services d'intelligence artificielle : la fonction
+     « Améliorer le texte » de Frendo ne traite que le texte que vous écrivez vous-même, et aucune donnée
+     Google n'est utilisée pour entraîner ou améliorer un modèle, qu'il soit le nôtre ou celui d'un tiers.
+     Les seuls prestataires qui hébergent ces données sont ceux nommés plus haut, Vercel et Cloudflare,
+     qui agissent pour notre compte et n'en font aucun autre usage.</p>
+
+  <p><strong>Comment elles sont protégées.</strong> Les jetons d'accès délivrés par Google sont conservés
+     <strong>chiffrés</strong> et ne quittent jamais nos serveurs : ils ne sont jamais envoyés à votre
+     navigateur. Tous les échanges passent en HTTPS. L'accès à votre espace est cloisonné : chaque compte
+     ne voit que ses propres données. Les clés de chiffrement et les identifiants d'application sont
+     conservés dans les variables protégées de notre hébergeur, hors du code.</p>
+
+  <p><strong>Combien de temps, et comment les effacer.</strong> Les jetons Google sont conservés tant que
+     la connexion reste active. <strong>Dès que vous retirez une chaîne YouTube ou une fiche Google dans
+     Frendo, le jeton correspondant est supprimé immédiatement</strong> et Frendo n'a plus aucun accès.
+     Vous pouvez aussi révoquer cet accès à tout moment depuis
+     <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">votre compte Google</a>.
+     À la suppression de votre compte Frendo, toutes les données Google qui s'y rattachent sont effacées.
+     Pour demander cette suppression, écrivez à <a href="mailto:contact@frendo.ch">contact@frendo.ch</a> ;
+     nous répondons dans les trente jours.</p>
 
   <h2 class="serif">Témoins de connexion</h2>
   <p>Frendo ne dépose que ce qui est nécessaire à votre session : un identifiant de session et vos
@@ -155,7 +187,6 @@
   <p style="margin-top:8px;">
     <a href="/conditions.html">Conditions d'utilisation</a> ·
     <a href="/confidentialite.html">Politique de confidentialité</a> ·
-    <a href="/securite.html">Signaler une faille</a> ·
     <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>
   </p>
 </div></footer>
