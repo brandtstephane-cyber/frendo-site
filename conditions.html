@@ -31,9 +31,9 @@
   .logo{width:104px;height:71px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDE2IDY5MCIgd2lkdGg9IjEwMTYiIGhlaWdodD0iNjkwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEZFOUNDIi8+PHN0b3Agb2Zmc2V0PSIwLjM1IiBzdG9wLWNvbG9yPSIjOEFFODk0Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRDZENTY2Ii8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjRjlCRjUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkU3QjQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+Cgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwtMTU4KSI+PHJlY3QgeD0iNCIgICB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iODU1IiB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iOTAiICB5PSIxNTgiIHdpZHRoPSI4NDQiIGhlaWdodD0iNjkwIiByeD0iMjU1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjE2MyIgeT0iMjQzIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjUxNiIgcng9IjE3NSIgZmlsbD0iIzAyMUM0MCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0gMjQ2IDQ5NyBBIDk1IDgyIDAgMCAxIDQyNCA0OTciLz4KPHBhdGggZD0iTSA2MDAgNDk3IEEgOTUgODIgMCAwIDEgNzc4IDQ5NyIvPgo8cGF0aCBkPSJNIDM5MiA1OTIgQSAxMzIgMTAwIDAgMCAwIDYzMiA1OTIiLz4KPC9nPjwvZz4KPC9zdmc+Cg==");background-size:contain;background-repeat:no-repeat;background-position:center;}
   a{color:var(--ink);}
   header{padding:26px 0;}
-  header .wrap{display:flex;align-items:center;gap:14px;}
+  header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;row-gap:10px;}
   header .nom{font-size:21px;font-weight:600;color:var(--ink);}
-  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;}
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;flex-wrap:wrap;row-gap:8px;align-items:center;}
   header nav a{color:var(--muted);text-decoration:none;}
   header nav a:hover{color:var(--ink);}
   .btn{display:inline-block;background:var(--menthe);color:#fff;padding:13px 26px;border-radius:999px;
@@ -66,7 +66,13 @@
   .doc p,.doc li{font-size:15px;color:var(--ink);margin-bottom:12px;}
   .doc ul{padding-left:20px;}
   .doc .maj{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
-  @media (max-width:520px){ header .wrap{flex-wrap:wrap;} header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;} }
+  @media (max-width:760px){ header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;justify-content:center;} }
+  html, body{ overflow-x:hidden; max-width:100%; }
+  nav .langues button { background:none; border:none; padding:0 2px; cursor:pointer;
+    font:inherit; color:var(--muted); text-decoration:none; }
+  nav .langues button:hover { color:var(--ink); }
+  nav .langues button[aria-current="true"] { color:var(--accent); font-weight:600; cursor:default; }
+  nav .langues .sep { color:#4A5059; padding:0 1px; }
 </style>
 </head>
 <body>
@@ -78,6 +84,9 @@
     <a href="/fonctions.html">Fonctions</a>
     <a href="/conditions.html">Conditions</a>
     <a href="/confidentialite.html">Confidentialité</a>
+    <span class="langues" style="margin-left:4px;white-space:nowrap;">
+      <button type="button" data-lang="fr">Français</button><span class="sep">·</span><button type="button" data-lang="en">English</button><span class="sep">·</span><button type="button" data-lang="de">Deutsch</button>
+    </span>
   </nav>
 </div></header>
 
@@ -135,7 +144,11 @@
   <p>Ces conditions peuvent évoluer. Toute modification est publiée sur cette page, avec sa date ;
      un changement important est annoncé par courriel au moins trente jours à l'avance.</p>
 
-  <h2 class="serif">10. Droit applicable</h2>
+  <h2 class="serif">10. Langue</h2>
+  <p>Ces conditions existent en français, en anglais et en allemand. En cas de divergence entre
+     les versions, la version française fait foi.</p>
+
+  <h2 class="serif">11. Droit applicable</h2>
   <p>Ces conditions sont soumises au droit suisse. Le for judiciaire est à Genève, sous réserve
      des règles impératives protégeant les consommateurs.</p>
 </div></section>
@@ -149,5 +162,56 @@
     <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>
   </p>
 </div></footer>
+<script>
+/* Le choix de la langue, comme sur l'accueil : meme cle de memoire, donc une
+   langue choisie sur une page vaut pour tout le site. Le francais fait foi. */
+(function () {
+  var DICO = {"en": {"Accueil": "Home", "Fonctions": "Features", "Conditions": "Terms", "Confidentialité": "Privacy", "Conditions d'utilisation": "Terms of use", "Dernière mise à jour : 23 novembre 2026": "Last updated: 23 November 2026", "1. Le service": "1. The service", "Frendo est un service de publication sur les réseaux sociaux édité par FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse (IDE CHE-354.505.188). Il permet de publier, programmer, consulter et modérer les contenus de vos comptes sur les réseaux que vous y connectez.": "Frendo is a social media publishing service operated by FizzEat Sàrl, Rue de Fribourg 3, 1201 Geneva, Switzerland (UID CHE-354.505.188). It lets you post, schedule, read and moderate the content of your accounts on the networks you connect to it.", "2. Votre compte": "2. Your account", "Vous vous inscrivez avec une adresse de courriel valide, à laquelle nous envoyons un lien de connexion. Vous êtes responsable de l'accès à cette boîte de courriel. Un compte est personnel à un commerce ; vous pouvez le partager avec vos collaborateurs, mais vous restez responsable de ce qui est publié.": "You sign up with a valid e-mail address, to which we send a sign-in link. You are responsible for access to that mailbox. An account belongs to one business; you may share it with your staff, but you remain responsible for what is posted.", "3. Vos réseaux": "3. Your networks", "Vous ne connectez que des comptes dont vous êtes propriétaire ou administrateur légitime. Un compte de réseau social ne peut être rattaché qu'à un seul compte Frendo à la fois : s'il est déjà pris, la connexion est refusée. Vous pouvez retirer un réseau à tout moment, ce qui supprime immédiatement notre accès.": "You connect only accounts you own or legitimately administer. A social network account can be attached to only one Frendo account at a time: if it is already taken, the connection is refused. You can remove a network at any time, which deletes our access immediately.", "4. Essai et prix": "4. Trial and price", "L'essai dure 60 jours, sans carte bancaire. À son terme, le compte se fige : il ne publie plus, mais rien n'est effacé et tout repart dès l'abonnement souscrit.": "The trial lasts 60 days, with no bank card. When it ends, the account freezes: it no longer posts, but nothing is deleted and everything restarts as soon as a subscription is taken out.", "L'abonnement coûte 20 CHF par mois jusqu'à 4 comptes par réseau, 38 CHF jusqu'à 8, 54 CHF jusqu'à 12, au-delà sur demande. Les prix s'entendent toutes taxes comprises. Aucun engagement de durée : vous résiliez quand vous voulez, et le service reste actif jusqu'à la fin de la période payée.": "The subscription costs CHF 20 a month for up to 4 accounts per network, CHF 38 for up to 8, CHF 54 for up to 12, and beyond that on request. Prices include all taxes. No minimum term: you cancel whenever you wish, and the service stays active until the end of the period paid for.", "5. Ce que vous publiez": "5. What you post", "Vous restez seul propriétaire et seul responsable de vos contenus. Vous vous engagez à ne rien publier d'illégal, de haineux, de trompeur, ni qui viole les droits d'un tiers ou les règles des réseaux que vous utilisez. Nous pouvons suspendre un compte qui enfreindrait ces règles.": "You remain the sole owner of and solely responsible for your content. You undertake to post nothing illegal, hateful or misleading, and nothing that infringes a third party's rights or the rules of the networks you use. We may suspend an account that breaks these rules.", "6. Disponibilité": "6. Availability", "Nous faisons notre possible pour que le service fonctionne en permanence, sans le garantir. Frendo dépend d'interfaces fournies par Facebook, Instagram, TikTok, Google et les autres réseaux : si l'un d'eux change ses règles, tombe en panne ou révoque un accès, la fonction concernée peut cesser de fonctionner sans préavis.": "We do our best to keep the service running at all times, without guaranteeing it. Frendo depends on interfaces provided by Facebook, Instagram, TikTok, Google and the other networks: if one of them changes its rules, breaks down or revokes an access, the feature concerned may stop working without notice.", "7. Responsabilité": "7. Liability", "Notre responsabilité est limitée au montant que vous avez payé au cours des douze derniers mois. Nous ne répondons pas des conséquences indirectes d'une publication manquée, d'un contenu refusé par un réseau ou d'une interruption de service. Les dispositions impératives du droit suisse restent réservées.": "Our liability is limited to the amount you have paid over the last twelve months. We are not answerable for the indirect consequences of a missed post, of content refused by a network or of a service interruption. The mandatory provisions of Swiss law are reserved.", "8. Comptes abandonnés": "8. Abandoned accounts", "Un compte figé et resté sans aucune connexion pendant une longue période est supprimé, avec ses données, après trois avertissements envoyés à votre adresse de courriel. Une seule connexion suffit à annuler le processus.": "An account that is frozen and has had no sign-in for a long period is deleted, along with its data, after three warnings sent to your e-mail address. A single sign-in is enough to cancel the process.", "9. Modifications": "9. Changes", "Ces conditions peuvent évoluer. Toute modification est publiée sur cette page, avec sa date ; un changement important est annoncé par courriel au moins trente jours à l'avance.": "These terms may change. Any change is published on this page, with its date; an important change is announced by e-mail at least thirty days in advance.", "10. Langue": "10. Language", "Ces conditions existent en français, en anglais et en allemand. En cas de divergence entre les versions, la version française fait foi.": "These terms exist in French, English and German. In the event of any discrepancy between the versions, the French version prevails.", "11. Droit applicable": "11. Governing law", "Ces conditions sont soumises au droit suisse. Le for judiciaire est à Genève, sous réserve des règles impératives protégeant les consommateurs.": "These terms are governed by Swiss law. The place of jurisdiction is Geneva, subject to the mandatory rules protecting consumers.", "— un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse.": "— a service of FizzEat Sàrl, Rue de Fribourg 3, 1201 Geneva, Switzerland.", "Politique de confidentialité": "Privacy policy", "Signaler une faille": "Report a vulnerability"}, "de": {"Accueil": "Start", "Fonctions": "Funktionen", "Conditions": "Bedingungen", "Confidentialité": "Datenschutz", "Conditions d'utilisation": "Nutzungsbedingungen", "Dernière mise à jour : 23 novembre 2026": "Letzte Aktualisierung: 23. November 2026", "1. Le service": "1. Der Dienst", "Frendo est un service de publication sur les réseaux sociaux édité par FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse (IDE CHE-354.505.188). Il permet de publier, programmer, consulter et modérer les contenus de vos comptes sur les réseaux que vous y connectez.": "Frendo ist ein Dienst zur Veröffentlichung in sozialen Netzwerken, betrieben von der FizzEat Sàrl, Rue de Fribourg 3, 1201 Genf, Schweiz (UID CHE-354.505.188). Er erlaubt es, die Inhalte Ihrer Konten in den verbundenen Netzwerken zu veröffentlichen, zu planen, einzusehen und zu moderieren.", "2. Votre compte": "2. Ihr Konto", "Vous vous inscrivez avec une adresse de courriel valide, à laquelle nous envoyons un lien de connexion. Vous êtes responsable de l'accès à cette boîte de courriel. Un compte est personnel à un commerce ; vous pouvez le partager avec vos collaborateurs, mais vous restez responsable de ce qui est publié.": "Sie melden sich mit einer gültigen E-Mail-Adresse an, an die wir einen Anmeldelink senden. Für den Zugang zu diesem Postfach sind Sie verantwortlich. Ein Konto gehört zu einem Geschäft; Sie dürfen es mit Ihren Mitarbeitenden teilen, bleiben aber für das Veröffentlichte verantwortlich.", "3. Vos réseaux": "3. Ihre Netzwerke", "Vous ne connectez que des comptes dont vous êtes propriétaire ou administrateur légitime. Un compte de réseau social ne peut être rattaché qu'à un seul compte Frendo à la fois : s'il est déjà pris, la connexion est refusée. Vous pouvez retirer un réseau à tout moment, ce qui supprime immédiatement notre accès.": "Sie verbinden nur Konten, deren Inhaber oder rechtmässiger Administrator Sie sind. Ein Konto eines sozialen Netzwerks kann jeweils nur mit einem Frendo-Konto verbunden sein: Ist es bereits vergeben, wird die Verbindung verweigert. Sie können ein Netzwerk jederzeit entfernen, wodurch unser Zugriff sofort gelöscht wird.", "4. Essai et prix": "4. Testphase und Preis", "L'essai dure 60 jours, sans carte bancaire. À son terme, le compte se fige : il ne publie plus, mais rien n'est effacé et tout repart dès l'abonnement souscrit.": "Die Testphase dauert 60 Tage, ohne Kreditkarte. Danach wird das Konto eingefroren: Es veröffentlicht nicht mehr, aber nichts wird gelöscht, und alles läuft wieder, sobald ein Abonnement abgeschlossen ist.", "L'abonnement coûte 20 CHF par mois jusqu'à 4 comptes par réseau, 38 CHF jusqu'à 8, 54 CHF jusqu'à 12, au-delà sur demande. Les prix s'entendent toutes taxes comprises. Aucun engagement de durée : vous résiliez quand vous voulez, et le service reste actif jusqu'à la fin de la période payée.": "Das Abonnement kostet 20 CHF pro Monat für bis zu 4 Konten pro Netzwerk, 38 CHF für bis zu 8, 54 CHF für bis zu 12, darüber hinaus auf Anfrage. Die Preise verstehen sich inklusive aller Steuern. Keine Mindestlaufzeit: Sie kündigen, wann Sie wollen, und der Dienst bleibt bis zum Ende der bezahlten Periode aktiv.", "5. Ce que vous publiez": "5. Was Sie veröffentlichen", "Vous restez seul propriétaire et seul responsable de vos contenus. Vous vous engagez à ne rien publier d'illégal, de haineux, de trompeur, ni qui viole les droits d'un tiers ou les règles des réseaux que vous utilisez. Nous pouvons suspendre un compte qui enfreindrait ces règles.": "Sie bleiben alleiniger Eigentümer und allein verantwortlich für Ihre Inhalte. Sie verpflichten sich, nichts Illegales, Hasserfülltes oder Irreführendes zu veröffentlichen und nichts, was Rechte Dritter oder die Regeln der genutzten Netzwerke verletzt. Wir können ein Konto sperren, das gegen diese Regeln verstösst.", "6. Disponibilité": "6. Verfügbarkeit", "Nous faisons notre possible pour que le service fonctionne en permanence, sans le garantir. Frendo dépend d'interfaces fournies par Facebook, Instagram, TikTok, Google et les autres réseaux : si l'un d'eux change ses règles, tombe en panne ou révoque un accès, la fonction concernée peut cesser de fonctionner sans préavis.": "Wir tun unser Möglichstes, damit der Dienst ständig läuft, ohne dies zu garantieren. Frendo hängt von Schnittstellen ab, die Facebook, Instagram, TikTok, Google und die anderen Netzwerke bereitstellen: Ändert eines davon seine Regeln, fällt aus oder widerruft einen Zugang, kann die betroffene Funktion ohne Vorankündigung ausfallen.", "7. Responsabilité": "7. Haftung", "Notre responsabilité est limitée au montant que vous avez payé au cours des douze derniers mois. Nous ne répondons pas des conséquences indirectes d'une publication manquée, d'un contenu refusé par un réseau ou d'une interruption de service. Les dispositions impératives du droit suisse restent réservées.": "Unsere Haftung ist auf den Betrag beschränkt, den Sie in den letzten zwölf Monaten bezahlt haben. Für mittelbare Folgen eines ausgebliebenen Beitrags, eines von einem Netzwerk abgelehnten Inhalts oder eines Dienstunterbruchs haften wir nicht. Zwingende Bestimmungen des schweizerischen Rechts bleiben vorbehalten.", "8. Comptes abandonnés": "8. Aufgegebene Konten", "Un compte figé et resté sans aucune connexion pendant une longue période est supprimé, avec ses données, après trois avertissements envoyés à votre adresse de courriel. Une seule connexion suffit à annuler le processus.": "Ein eingefrorenes Konto, bei dem lange keine Anmeldung erfolgt ist, wird samt seinen Daten gelöscht, nach drei Warnungen an Ihre E-Mail-Adresse. Eine einzige Anmeldung genügt, um den Vorgang abzubrechen.", "9. Modifications": "9. Änderungen", "Ces conditions peuvent évoluer. Toute modification est publiée sur cette page, avec sa date ; un changement important est annoncé par courriel au moins trente jours à l'avance.": "Diese Bedingungen können sich ändern. Jede Änderung wird mit Datum auf dieser Seite veröffentlicht; eine wichtige Änderung wird mindestens dreissig Tage im Voraus per E-Mail angekündigt.", "10. Langue": "10. Sprache", "Ces conditions existent en français, en anglais et en allemand. En cas de divergence entre les versions, la version française fait foi.": "Diese Bedingungen bestehen auf Französisch, Englisch und Deutsch. Bei Abweichungen zwischen den Fassungen ist die französische Fassung massgebend.", "11. Droit applicable": "11. Anwendbares Recht", "Ces conditions sont soumises au droit suisse. Le for judiciaire est à Genève, sous réserve des règles impératives protégeant les consommateurs.": "Diese Bedingungen unterstehen schweizerischem Recht. Gerichtsstand ist Genf, vorbehältlich der zwingenden Verbraucherschutzvorschriften.", "— un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse.": "— ein Dienst der FizzEat Sàrl, Rue de Fribourg 3, 1201 Genf, Schweiz.", "Politique de confidentialité": "Datenschutzerklärung", "Signaler une faille": "Eine Schwachstelle melden"}};
+  var CLE = "frendo_site_langue";
+  var TITRES = {"en": ["Frendo — Terms of use", "The terms of use of the Frendo service, operated by FizzEat Sàrl in Geneva."], "de": ["Frendo — Nutzungsbedingungen", "Die Nutzungsbedingungen des Dienstes Frendo, betrieben von der FizzEat Sàrl in Genf."]};
+  function choisie() {
+    try {
+      var l = localStorage.getItem(CLE);
+      if (l === "fr" || l === "en" || l === "de") return l;
+    } catch (e) {}
+    var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+    return (nav === "en" || nav === "de") ? nav : "fr";
+  }
+  function traduire(l) {
+    document.documentElement.lang = l;
+    var boutons = document.querySelectorAll("nav .langues button");
+    for (var b = 0; b < boutons.length; b++) {
+      boutons[b].setAttribute("aria-current", boutons[b].getAttribute("data-lang") === l ? "true" : "false");
+    }
+    if (l === "fr") return;
+    var d = DICO[l];
+    if (!d) return;
+    if (TITRES[l]) {
+      document.title = TITRES[l][0];
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", TITRES[l][1]);
+    }
+    var marche = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var n, aFaire = [];
+    while ((n = marche.nextNode())) {
+      if (n.parentNode && n.parentNode.closest && n.parentNode.closest(".langues")) continue;
+      var t = n.nodeValue.replace(/\s+/g, " ").trim();
+      if (t && d[t]) aFaire.push([n, d[t]]);
+    }
+    for (var i = 0; i < aFaire.length; i++) {
+      aFaire[i][0].nodeValue = aFaire[i][0].nodeValue.replace(/^(\s*)[\s\S]*?(\s*)$/, "$1" + aFaire[i][1].replace(/\$/g, "$$$$") + "$2");
+    }
+  }
+  var bts = document.querySelectorAll("nav .langues button");
+  for (var b = 0; b < bts.length; b++) {
+    bts[b].addEventListener("click", function () {
+      var l = this.getAttribute("data-lang");
+      try { localStorage.setItem(CLE, l); } catch (e) {}
+      location.reload();
+    });
+  }
+  traduire(choisie());
+})();
+</script>
 </body>
 </html>
