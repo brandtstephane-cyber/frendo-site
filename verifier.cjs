@@ -77,6 +77,39 @@ if (absentes.length) {
   ]);
 }
 
+/* ---------------------------------------------------------------------------
+   Les versions de langue. Chaque page existe cinq fois : le francais a la
+   racine, les quatre autres dans leur dossier. Si l'une manque, le menu du
+   site renvoie les visiteurs vers une erreur, et Google indexe une langue
+   qui n'existe plus. Mieux vaut bloquer la publication.
+--------------------------------------------------------------------------- */
+
+const LANGUES = ['en', 'de', 'it', 'es'];
+const trous = [];
+LANGUES.forEach(function (lg) {
+  PAGES_ATTENDUES.concat('securite.html').forEach(function (p) {
+    const chemin = lg + '/' + p;
+    if (!fs.existsSync(chemin)) { trous.push(chemin + ' : absente'); return; }
+    const t = fs.readFileSync(chemin, 'utf8');
+    if (t.indexOf('hreflang="x-default"') === -1) trous.push(chemin + ' : pas de balises hreflang');
+    if (t.indexOf('lang="' + lg + '"') === -1) trous.push(chemin + ' : la langue de la page n\'est pas ' + lg);
+  });
+});
+if (trous.length) {
+  echec('les versions de langue sont incompletes', trous.concat([
+    '',
+    'Les vingt pages de langue sont produites ensemble : deposez-les toutes,',
+    'ou aucune. La version en ligne reste intacte.',
+  ]));
+}
+
+['robots.txt', 'sitemap.xml'].forEach(function (f) {
+  if (!fs.existsSync(f)) echec(f + ' est absent', [
+    'Sans ' + f + ', les robots de Google et des assistants ne trouvent',
+    'pas les versions de langue du site.',
+  ]);
+});
+
 console.log('Vérification du site : index.html fait ' + Math.round(taille / 1024) +
   ' Ko et porte bien les marques de la vitrine. Les ' + PAGES_ATTENDUES.length +
-  ' pages sont présentes. Publication autorisée.');
+  ' pages sont présentes, dans les cinq langues. Publication autorisée.');

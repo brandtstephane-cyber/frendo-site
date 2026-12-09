@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Signaler une faille de sécurité — Frendo</title>
@@ -9,8 +8,8 @@
 <meta property="og:description" content="Comment signaler une faille de sécurité dans Frendo, et ce que nous nous engageons à faire ensuite.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#15171B; --ink:#E7E9ED; --muted:#8A9099; --border:#3A3F48;
@@ -74,6 +73,14 @@
   nav .langues button[aria-current="true"] { color:var(--accent); font-weight:600; cursor:default; }
   nav .langues .sep { color:#4A5059; padding:0 1px; }
 </style>
+
+<link rel="canonical" href="https://frendo.ch/securite.html">
+<link rel="alternate" hreflang="fr" href="https://frendo.ch/securite.html">
+<link rel="alternate" hreflang="en" href="https://frendo.ch/en/securite.html">
+<link rel="alternate" hreflang="de" href="https://frendo.ch/de/securite.html">
+<link rel="alternate" hreflang="it" href="https://frendo.ch/it/securite.html">
+<link rel="alternate" hreflang="es" href="https://frendo.ch/es/securite.html">
+<link rel="alternate" hreflang="x-default" href="https://frendo.ch/securite.html">
 </head>
 <body>
 <header><div class="wrap">
@@ -85,7 +92,7 @@
     <a href="/conditions.html">Conditions</a>
     <a href="/confidentialite.html">Confidentialité</a>
     <span class="langues" style="margin-left:4px;white-space:nowrap;">
-      <button type="button" data-lang="fr">Français</button><span class="sep">·</span><button type="button" data-lang="en">English</button><span class="sep">·</span><button type="button" data-lang="de">Deutsch</button><span class="sep">·</span><button type="button" data-lang="it">Italiano</button><span class="sep">·</span><button type="button" data-lang="es">Español</button>
+      <span aria-current="true">Français</span><span class="sep">·</span><a href="/en/securite.html?l=en" hreflang="en" data-lang="en">English</a><span class="sep">·</span><a href="/de/securite.html?l=de" hreflang="de" data-lang="de">Deutsch</a><span class="sep">·</span><a href="/it/securite.html?l=it" hreflang="it" data-lang="it">Italiano</a><span class="sep">·</span><a href="/es/securite.html?l=es" hreflang="es" data-lang="es">Español</a>
     </span>
   </nav>
 </div></header>
@@ -139,56 +146,37 @@
     <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>
   </p>
 </div></footer>
+
+
+
 <script>
-/* Le choix de la langue, comme sur l'accueil : meme cle de memoire, donc une
-   langue choisie sur une page vaut pour tout le site. Le francais fait foi. */
+/* Le choix de langue se memorise, pour qu'un retour au francais ne soit pas
+   renvoye aussitot vers la version precedente. */
 (function () {
-  var DICO = {"en": {"Accueil": "Home", "Fonctions": "Features", "Conditions": "Terms", "Confidentialité": "Privacy", "Signaler une faille de sécurité": "Reporting a security flaw", "Dernière mise à jour : 15 novembre 2026": "Last updated: 15 November 2026", "Si vous avez découvert un défaut de sécurité dans Frendo, écrivez-nous à": "If you have found a security flaw in Frendo, write to us at", ", avec « faille de sécurité » en objet. Vous pouvez écrire en français, en anglais ou en allemand.": ", with “security flaw” in the subject line. You may write in French, English or German.", "Ce qui nous aide": "What helps us", "L'adresse de la page ou de l'appel concerné.": "The address of the page or the request concerned.", "Les étapes pour reproduire le problème.": "The steps to reproduce the problem.", "Ce que la faille permet de faire, et une copie d'écran si vous en avez une.": "What the flaw makes possible, and a screenshot if you have one.", "Ce que nous nous engageons à faire": "What we undertake to do", "Accuser réception sous trois jours ouvrables.": "Acknowledge receipt within three working days.", "Vous dire ce que nous avons compris et ce que nous comptons corriger.": "Tell you what we understood and what we intend to fix.", "Vous prévenir quand c'est corrigé, et vous citer si vous le souhaitez.": "Let you know when it is fixed, and credit you if you wish.", "Ce que nous vous demandons": "What we ask of you", "Ne publiez rien avant que la faille soit corrigée. N'accédez pas aux données d'autres commerces, ne les modifiez pas, ne les conservez pas : si vous tombez dessus en cherchant, arrêtez-vous là et dites-le-nous. Pas de test de surcharge, pas d'hameçonnage de nos clients.": "Publish nothing before the flaw is fixed. Do not access, alter or keep other businesses' data: if you come across it while looking, stop there and tell us. No load testing, no phishing of our customers.", "Une recherche menée dans ces limites et signalée de bonne foi ne donnera lieu à aucune poursuite de notre part.": "Research carried out within these limits and reported in good faith will lead to no legal action on our part.", "Ce que nous ne traitons pas": "What we do not handle", "Les rapports produits par un scanner automatique sans démonstration concrète, les défauts de configuration sans conséquence (en-têtes manquants, versions affichées) et les problèmes qui relèvent d'un service tiers que nous utilisons mais ne contrôlons pas.": "Reports produced by an automatic scanner with no concrete demonstration, harmless configuration issues (missing headers, displayed versions) and problems belonging to a third-party service we use but do not control.", "Récompense": "Reward", "Frendo est un petit service suisse : nous n'avons pas de programme de prime. Nous offrons notre reconnaissance, une mention sur cette page si vous la voulez, et un abonnement offert pour toute faille sérieuse que vous nous auriez évitée.": "Frendo is a small Swiss service: we have no bounty programme. We offer our thanks, a mention on this page if you want one, and a free subscription for any serious flaw you have spared us.", "— un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse.": "— a service of FizzEat Sàrl, Rue de Fribourg 3, 1201 Geneva, Switzerland.", "Conditions d'utilisation": "Terms of use", "Politique de confidentialité": "Privacy policy", "Signaler une faille": "Report a vulnerability"}, "de": {"Accueil": "Start", "Fonctions": "Funktionen", "Conditions": "Bedingungen", "Confidentialité": "Datenschutz", "Signaler une faille de sécurité": "Eine Sicherheitslücke melden", "Dernière mise à jour : 15 novembre 2026": "Letzte Aktualisierung: 15. November 2026", "Si vous avez découvert un défaut de sécurité dans Frendo, écrivez-nous à": "Wenn Sie in Frendo eine Sicherheitslücke gefunden haben, schreiben Sie uns an", ", avec « faille de sécurité » en objet. Vous pouvez écrire en français, en anglais ou en allemand.": ", mit „Sicherheitslücke“ im Betreff. Sie können auf Französisch, Englisch oder Deutsch schreiben.", "Ce qui nous aide": "Was uns hilft", "L'adresse de la page ou de l'appel concerné.": "Die Adresse der betroffenen Seite oder Anfrage.", "Les étapes pour reproduire le problème.": "Die Schritte, um das Problem zu reproduzieren.", "Ce que la faille permet de faire, et une copie d'écran si vous en avez une.": "Was die Lücke ermöglicht, und ein Bildschirmfoto, falls Sie eines haben.", "Ce que nous nous engageons à faire": "Wozu wir uns verpflichten", "Accuser réception sous trois jours ouvrables.": "Den Eingang innert drei Arbeitstagen bestätigen.", "Vous dire ce que nous avons compris et ce que nous comptons corriger.": "Ihnen sagen, was wir verstanden haben und was wir beheben wollen.", "Vous prévenir quand c'est corrigé, et vous citer si vous le souhaitez.": "Sie benachrichtigen, wenn es behoben ist, und Sie auf Wunsch nennen.", "Ce que nous vous demandons": "Worum wir Sie bitten", "Ne publiez rien avant que la faille soit corrigée. N'accédez pas aux données d'autres commerces, ne les modifiez pas, ne les conservez pas : si vous tombez dessus en cherchant, arrêtez-vous là et dites-le-nous. Pas de test de surcharge, pas d'hameçonnage de nos clients.": "Veröffentlichen Sie nichts, bevor die Lücke behoben ist. Greifen Sie nicht auf Daten anderer Betriebe zu, verändern und behalten Sie sie nicht: Stossen Sie beim Suchen darauf, hören Sie dort auf und sagen Sie es uns. Keine Lasttests, kein Phishing unserer Kundschaft.", "Une recherche menée dans ces limites et signalée de bonne foi ne donnera lieu à aucune poursuite de notre part.": "Eine innerhalb dieser Grenzen durchgeführte und in gutem Glauben gemeldete Untersuchung führt zu keiner rechtlichen Verfolgung unsererseits.", "Ce que nous ne traitons pas": "Was wir nicht bearbeiten", "Les rapports produits par un scanner automatique sans démonstration concrète, les défauts de configuration sans conséquence (en-têtes manquants, versions affichées) et les problèmes qui relèvent d'un service tiers que nous utilisons mais ne contrôlons pas.": "Berichte eines automatischen Scanners ohne konkreten Nachweis, folgenlose Konfigurationsmängel (fehlende Header, angezeigte Versionen) und Probleme, die zu einem Drittdienst gehören, den wir nutzen, aber nicht kontrollieren.", "Récompense": "Belohnung", "Frendo est un petit service suisse : nous n'avons pas de programme de prime. Nous offrons notre reconnaissance, une mention sur cette page si vous la voulez, et un abonnement offert pour toute faille sérieuse que vous nous auriez évitée.": "Frendo ist ein kleiner Schweizer Dienst: Wir haben kein Prämienprogramm. Wir bieten unseren Dank, auf Wunsch eine Nennung auf dieser Seite und ein geschenktes Abonnement für jede ernsthafte Lücke, die Sie uns erspart haben.", "— un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse.": "— ein Dienst der FizzEat Sàrl, Rue de Fribourg 3, 1201 Genf, Schweiz.", "Conditions d'utilisation": "Nutzungsbedingungen", "Politique de confidentialité": "Datenschutzerklärung", "Signaler une faille": "Eine Schwachstelle melden"}, "it": {"Accueil": "Home", "Fonctions": "Funzioni", "Conditions": "Condizioni", "Confidentialité": "Privacy", "Signaler une faille de sécurité": "Segnalare una falla di sicurezza", "Dernière mise à jour : 15 novembre 2026": "Ultimo aggiornamento: 15 novembre 2026", "Si vous avez découvert un défaut de sécurité dans Frendo, écrivez-nous à": "Se avete scoperto un difetto di sicurezza in Frendo, scriveteci a", ", avec « faille de sécurité » en objet. Vous pouvez écrire en français, en anglais ou en allemand.": ", con « falla di sicurezza » nell'oggetto. Potete scrivere in francese, inglese o tedesco.", "Ce qui nous aide": "Quello che ci aiuta", "L'adresse de la page ou de l'appel concerné.": "L'indirizzo della pagina o della chiamata interessata.", "Les étapes pour reproduire le problème.": "I passaggi per riprodurre il problema.", "Ce que la faille permet de faire, et une copie d'écran si vous en avez une.": "Che cosa permette di fare la falla, e una schermata se ne avete una.", "Ce que nous nous engageons à faire": "Quello che ci impegniamo a fare", "Accuser réception sous trois jours ouvrables.": "Confermare la ricezione entro tre giorni lavorativi.", "Vous dire ce que nous avons compris et ce que nous comptons corriger.": "Dirvi che cosa abbiamo capito e che cosa intendiamo correggere.", "Vous prévenir quand c'est corrigé, et vous citer si vous le souhaitez.": "Avvisarvi quando è corretto, e citarvi se lo desiderate.", "Ce que nous vous demandons": "Quello che vi chiediamo", "Ne publiez rien avant que la faille soit corrigée. N'accédez pas aux données d'autres commerces, ne les modifiez pas, ne les conservez pas : si vous tombez dessus en cherchant, arrêtez-vous là et dites-le-nous. Pas de test de surcharge, pas d'hameçonnage de nos clients.": "Non pubblicate nulla prima che la falla sia corretta. Non accedete ai dati di altri esercizi, non modificateli, non conservateli: se vi capitano sotto gli occhi mentre cercate, fermatevi lì e ditecelo. Nessun test di sovraccarico, nessun phishing dei nostri clienti.", "Une recherche menée dans ces limites et signalée de bonne foi ne donnera lieu à aucune poursuite de notre part.": "Una ricerca condotta entro questi limiti e segnalata in buona fede non darà luogo ad alcuna azione legale da parte nostra.", "Ce que nous ne traitons pas": "Quello che non trattiamo", "Les rapports produits par un scanner automatique sans démonstration concrète, les défauts de configuration sans conséquence (en-têtes manquants, versions affichées) et les problèmes qui relèvent d'un service tiers que nous utilisons mais ne contrôlons pas.": "I rapporti prodotti da uno scanner automatico senza dimostrazione concreta, i difetti di configurazione senza conseguenze (intestazioni mancanti, versioni visibili) e i problemi che dipendono da un servizio terzo che usiamo ma non controlliamo.", "Récompense": "Ricompensa", "Frendo est un petit service suisse : nous n'avons pas de programme de prime. Nous offrons notre reconnaissance, une mention sur cette page si vous la voulez, et un abonnement offert pour toute faille sérieuse que vous nous auriez évitée.": "Frendo è un piccolo servizio svizzero: non abbiamo un programma di premi. Offriamo la nostra riconoscenza, una menzione su questa pagina se la desiderate, e un abbonamento gratuito per ogni falla seria che ci avete risparmiato.", "— un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse.": "— un servizio di FizzEat Sàrl, Rue de Fribourg 3, 1201 Ginevra, Svizzera.", "Conditions d'utilisation": "Condizioni d'uso", "Politique de confidentialité": "Informativa sulla privacy", "Signaler une faille": "Segnalare una falla"}, "es": {"Accueil": "Inicio", "Fonctions": "Funciones", "Conditions": "Condiciones", "Confidentialité": "Privacidad", "Signaler une faille de sécurité": "Comunicar un fallo de seguridad", "Dernière mise à jour : 15 novembre 2026": "Última actualización: 15 de noviembre de 2026", "Si vous avez découvert un défaut de sécurité dans Frendo, écrivez-nous à": "Si ha descubierto un fallo de seguridad en Frendo, escríbanos a", ", avec « faille de sécurité » en objet. Vous pouvez écrire en français, en anglais ou en allemand.": ", con «fallo de seguridad» en el asunto. Puede escribir en francés, inglés o alemán.", "Ce qui nous aide": "Lo que nos ayuda", "L'adresse de la page ou de l'appel concerné.": "La dirección de la página o de la llamada afectada.", "Les étapes pour reproduire le problème.": "Los pasos para reproducir el problema.", "Ce que la faille permet de faire, et une copie d'écran si vous en avez une.": "Qué permite hacer el fallo, y una captura de pantalla si tiene alguna.", "Ce que nous nous engageons à faire": "Lo que nos comprometemos a hacer", "Accuser réception sous trois jours ouvrables.": "Acusar recibo en un plazo de tres días hábiles.", "Vous dire ce que nous avons compris et ce que nous comptons corriger.": "Decirle qué hemos entendido y qué pensamos corregir.", "Vous prévenir quand c'est corrigé, et vous citer si vous le souhaitez.": "Avisarle cuando esté corregido, y mencionarle si así lo desea.", "Ce que nous vous demandons": "Lo que le pedimos", "Ne publiez rien avant que la faille soit corrigée. N'accédez pas aux données d'autres commerces, ne les modifiez pas, ne les conservez pas : si vous tombez dessus en cherchant, arrêtez-vous là et dites-le-nous. Pas de test de surcharge, pas d'hameçonnage de nos clients.": "No publique nada antes de que el fallo esté corregido. No acceda a los datos de otros comercios, no los modifique, no los conserve: si da con ellos mientras busca, deténgase ahí y avísenos. Nada de pruebas de sobrecarga, nada de phishing a nuestros clientes.", "Une recherche menée dans ces limites et signalée de bonne foi ne donnera lieu à aucune poursuite de notre part.": "Una investigación realizada dentro de estos límites y comunicada de buena fe no dará lugar a ninguna acción legal por nuestra parte.", "Ce que nous ne traitons pas": "Lo que no tratamos", "Les rapports produits par un scanner automatique sans démonstration concrète, les défauts de configuration sans conséquence (en-têtes manquants, versions affichées) et les problèmes qui relèvent d'un service tiers que nous utilisons mais ne contrôlons pas.": "Los informes generados por un escáner automático sin demostración concreta, los defectos de configuración sin consecuencias (cabeceras ausentes, versiones visibles) y los problemas que dependen de un servicio de terceros que usamos pero no controlamos.", "Récompense": "Recompensa", "Frendo est un petit service suisse : nous n'avons pas de programme de prime. Nous offrons notre reconnaissance, une mention sur cette page si vous la voulez, et un abonnement offert pour toute faille sérieuse que vous nous auriez évitée.": "Frendo es un pequeño servicio suizo: no tenemos programa de recompensas. Ofrecemos nuestro agradecimiento, una mención en esta página si la desea, y una suscripción gratuita por cada fallo serio que nos haya evitado.", "— un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse.": "— un servicio de FizzEat Sàrl, Rue de Fribourg 3, 1201 Ginebra, Suiza.", "Conditions d'utilisation": "Condiciones de uso", "Politique de confidentialité": "Política de privacidad", "Signaler une faille": "Comunicar un fallo"} };
   var CLE = "frendo_site_langue";
-  var TITRES = {"en": ["Frendo — Reporting a security flaw", "How to report a security flaw in Frendo, and what we undertake to do about it."], "de": ["Frendo — Eine Sicherheitslücke melden", "Wie Sie eine Sicherheitslücke in Frendo melden und wozu wir uns verpflichten."], "it": ["Frendo — Segnalare una falla di sicurezza", "Come segnalare una falla di sicurezza in Frendo e a che cosa ci impegniamo."], "es": ["Frendo — Comunicar un fallo de seguridad", "Cómo comunicar un fallo de seguridad en Frendo y a qué nos comprometemos."] };
-  function choisie() {
-    try {
-      var l = localStorage.getItem(CLE);
-      if (l === "fr" || l === "en" || l === "de" || l === "it" || l === "es") return l;
-    } catch (e) {}
-    var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
-    return (nav === "en" || nav === "de" || nav === "it" || nav === "es") ? nav : "fr";
-  }
-  function traduire(l) {
-    document.documentElement.lang = l;
-    var boutons = document.querySelectorAll("nav .langues button");
-    for (var b = 0; b < boutons.length; b++) {
-      boutons[b].setAttribute("aria-current", boutons[b].getAttribute("data-lang") === l ? "true" : "false");
-    }
-    if (l === "fr") return;
-    var d = DICO[l];
-    if (!d) return;
-    if (TITRES[l]) {
-      document.title = TITRES[l][0];
-      var meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", TITRES[l][1]);
-    }
-    var marche = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var n, aFaire = [];
-    while ((n = marche.nextNode())) {
-      if (n.parentNode && n.parentNode.closest && n.parentNode.closest(".langues")) continue;
-      var t = n.nodeValue.replace(/\s+/g, " ").trim();
-      if (t && d[t]) aFaire.push([n, d[t]]);
-    }
-    for (var i = 0; i < aFaire.length; i++) {
-      aFaire[i][0].nodeValue = aFaire[i][0].nodeValue.replace(/^(\s*)[\s\S]*?(\s*)$/, "$1" + aFaire[i][1].replace(/\$/g, "$$$$") + "$2");
-    }
-  }
-  var bts = document.querySelectorAll("nav .langues button");
-  for (var b = 0; b < bts.length; b++) {
-    bts[b].addEventListener("click", function () {
-      var l = this.getAttribute("data-lang");
-      try { localStorage.setItem(CLE, l); } catch (e) {}
-      location.reload();
+  var q = location.search.match(/[?&]l=(fr|en|de|it|es)/);
+  if (q) { try { localStorage.setItem(CLE, q[1]); } catch (e) {} }
+  var a = document.querySelectorAll("nav .langues a[data-lang]");
+  for (var i = 0; i < a.length; i++) {
+    a[i].addEventListener("click", function () {
+      try { localStorage.setItem(CLE, this.getAttribute("data-lang")); } catch (e) {}
     });
   }
-  traduire(choisie());
 })();
 </script>
-</body>
-</html>
+<script>
+/* Un commercant alemanique doit lire l'allemand sans rien regler. On ne
+   redirige que depuis la version francaise, jamais contre un choix exprime,
+   et jamais les robots : eux doivent indexer l'adresse qu'ils demandent. */
+(function () {
+  var CLE = "frendo_site_langue";
+  if (/[?&]l=/.test(location.search)) return;
+  if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
+  var choix = null;
+  try { choix = localStorage.getItem(CLE); } catch (e) {}
+  if (choix) { if (choix !== "fr") location.replace("/" + choix + "/securite.html"); return; }
+  var n = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  if (n === "en" || n === "de" || n === "it" || n === "es") location.replace("/" + n + "/securite.html");
+})();
+</script>
+</body></html>

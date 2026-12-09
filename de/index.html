@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frendo — alle Ihre Netzwerke, mit einem Klick</title>
+<meta name="description" content="Mit einem Klick auf Facebook, Instagram, TikTok, YouTube, Threads, Bluesky und Ihrem Google-Eintrag veröffentlichen. In Genf gemacht, für unabhängige Geschäfte.">
+<meta property="og:title" content="Frendo — tous vos réseaux, un seul ami">
+<meta property="og:description" content="Publiez sur Facebook, Instagram, TikTok, YouTube, Threads, Bluesky et Google en une seule fois. 20 CHF par mois, 60 jours d'essai sans carte bancaire.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDE2IDY5MCIgd2lkdGg9IjEwMTYiIGhlaWdodD0iNjkwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEZFOUNDIi8+PHN0b3Agb2Zmc2V0PSIwLjM1IiBzdG9wLWNvbG9yPSIjOEFFODk0Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRDZENTY2Ii8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjRjlCRjUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkU3QjQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+Cgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwtMTU4KSI+PHJlY3QgeD0iNCIgICB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iODU1IiB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iOTAiICB5PSIxNTgiIHdpZHRoPSI4NDQiIGhlaWdodD0iNjkwIiByeD0iMjU1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjE2MyIgeT0iMjQzIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjUxNiIgcng9IjE3NSIgZmlsbD0iIzAyMUM0MCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0gMjQ2IDQ5NyBBIDk1IDgyIDAgMCAxIDQyNCA0OTciLz4KPHBhdGggZD0iTSA2MDAgNDk3IEEgOTUgODIgMCAwIDEgNzc4IDQ5NyIvPgo8cGF0aCBkPSJNIDM5MiA1OTIgQSAxMzIgMTAwIDAgMCAwIDYzMiA1OTIiLz4KPC9nPjwvZz4KPC9zdmc+Cg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#15171B; --ink:#E7E9ED; --muted:#8A9099; --border:#3A3F48;
+    --surface:#1E2127; --title:#AAB1BB; --grid:rgba(255,255,255,.04);
+    /* Le vert de Frendo, identique à celui de l'application : --menthe pour
+       les traits, --menthe-vif pour le texte, qui doit rester lisible. */
+    --menthe:#17604F; --menthe-vif:#2E9C80; --accent:#2E9C80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  body{
+    background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;background-position:-1px -1px;
+    color:var(--ink);min-height:100vh;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .serif{font-family:'Space Grotesk',Georgia,serif;letter-spacing:.01em;}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px;}
+  .logo{width:104px;height:71px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDE2IDY5MCIgd2lkdGg9IjEwMTYiIGhlaWdodD0iNjkwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEZFOUNDIi8+PHN0b3Agb2Zmc2V0PSIwLjM1IiBzdG9wLWNvbG9yPSIjOEFFODk0Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRDZENTY2Ii8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjRjlCRjUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkU3QjQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+Cgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwtMTU4KSI+PHJlY3QgeD0iNCIgICB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iODU1IiB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iOTAiICB5PSIxNTgiIHdpZHRoPSI4NDQiIGhlaWdodD0iNjkwIiByeD0iMjU1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjE2MyIgeT0iMjQzIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjUxNiIgcng9IjE3NSIgZmlsbD0iIzAyMUM0MCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0gMjQ2IDQ5NyBBIDk1IDgyIDAgMCAxIDQyNCA0OTciLz4KPHBhdGggZD0iTSA2MDAgNDk3IEEgOTUgODIgMCAwIDEgNzc4IDQ5NyIvPgo8cGF0aCBkPSJNIDM5MiA1OTIgQSAxMzIgMTAwIDAgMCAwIDYzMiA1OTIiLz4KPC9nPjwvZz4KPC9zdmc+Cg==");background-size:contain;background-repeat:no-repeat;background-position:center;}
+  a{color:var(--ink);}
+  header{padding:26px 0;}
+  /* Depuis l'ajout du choix de langue, l'en-tete est plus large : sans
+     flex-wrap il debordait du cadre entre 520 et 700 px, la page devenait
+     plus large que la fenetre et TOUT le texte paraissait decale a gauche.
+     On laisse donc la barre passer a la ligne plutot que deborder. */
+  header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;row-gap:10px;}
+  header .nom{font-size:21px;font-weight:600;color:var(--ink);}
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;flex-wrap:wrap;row-gap:8px;align-items:center;}
+  header nav a{color:var(--muted);text-decoration:none;}
+  header nav a:hover{color:var(--ink);}
+  .btn{display:inline-block;background:var(--menthe);color:#fff;padding:13px 26px;border-radius:999px;
+       font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-clair{background:transparent;color:var(--ink);border:1.5px solid var(--menthe);}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.15;font-weight:600;letter-spacing:-.01em;}
+  h2{font-size:clamp(21px,3.6vw,27px);font-weight:600;margin-bottom:14px;letter-spacing:-.005em;}
+  h3{font-size:16px;font-weight:600;margin-bottom:5px;}
+  p{color:var(--ink);}
+  .muted{color:var(--muted);}
+  section{padding:46px 0;border-top:1px solid var(--border);}
+  section:first-of-type{border-top:none;}
+  .grille{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:26px;}
+  .carte{background:var(--surface);border:1.5px solid var(--menthe);border-radius:16px;padding:20px;}
+  .carte p{font-size:14px;color:var(--muted);}
+  .prix{background:var(--surface);border:1.5px solid var(--menthe);border-radius:20px;padding:30px;text-align:center;}
+  .prix .gros{font-size:54px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+  .prix .gros span{font-size:19px;font-weight:500;color:var(--muted);}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;}
+  td{padding:9px 0;border-bottom:1px solid var(--border);}
+  td:last-child{text-align:right;font-weight:600;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  /* La demonstration : le telephone est deja filme dans son cadre, on se
+     contente donc de l'encadrer sobrement et de reserver sa hauteur pour que
+     la page ne saute pas pendant le chargement. */
+  .demo{margin:26px auto 0;max-width:330px;}
+  .demo video{width:100%;height:auto;aspect-ratio:9/16;display:block;border-radius:18px;
+              border:1px solid var(--border);background:#000;}
+  .reseaux{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .puce{border:1px solid var(--menthe);border-radius:999px;padding:7px 15px;font-size:14px;color:var(--muted);}
+  footer{padding:36px 0 56px;border-top:1px solid var(--border);margin-top:26px;font-size:13.5px;color:var(--muted);}
+  footer a{color:var(--muted);}
+  .doc h2{margin-top:34px;}
+  .doc h2:first-of-type{margin-top:0;}
+  .doc p,.doc li{font-size:15px;color:var(--ink);margin-bottom:12px;}
+  .doc ul{padding-left:20px;}
+  .doc .maj{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
+  .inscr{display:flex;gap:8px;max-width:420px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .inscr input{flex:1;min-width:220px;padding:13px 16px;border-radius:999px;border:1.5px solid var(--menthe);
+    background:var(--surface);color:var(--ink);font-family:inherit;font-size:15px;}
+  .inscr input::placeholder{color:var(--muted);}
+  .inscr input:focus{outline:none;border-color:var(--ink);}
+  .inscr button{border:none;cursor:pointer;font-family:inherit;}
+  .piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+  .reponse{font-size:14px;margin-top:14px;min-height:20px;}
+  /* En dessous de 760 px, la barre prend sa propre ligne, pleine largeur et
+     centree : plus de place pour les quatre liens et les trois langues. */
+  @media (max-width:760px){ header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;justify-content:center;} }
+  /* Garde-fou : plus rien ne peut rendre la page plus large que l'ecran. */
+  html, body{ overflow-x:hidden; max-width:100%; }
+
+/* Le choix de la langue, dans l'en-tete. Un commercant alemanique qui arrive
+   ici doit pouvoir lire la page, pas deviner. */
+nav .langues button {
+  background: none; border: none; padding: 0 2px; cursor: pointer;
+  font: inherit; color: var(--muted); text-decoration: none;
+}
+nav .langues button:hover { color: var(--ink); }
+nav .langues button[aria-current="true"] { color: var(--accent); font-weight: 600; cursor: default; }
+nav .langues .sep { color: #4A5059; padding: 0 1px; }
+</style>
+
+<link rel="canonical" href="https://frendo.ch/de/">
+<link rel="alternate" hreflang="fr" href="https://frendo.ch/">
+<link rel="alternate" hreflang="en" href="https://frendo.ch/en/">
+<link rel="alternate" hreflang="de" href="https://frendo.ch/de/">
+<link rel="alternate" hreflang="it" href="https://frendo.ch/it/">
+<link rel="alternate" hreflang="es" href="https://frendo.ch/es/">
+<link rel="alternate" hreflang="x-default" href="https://frendo.ch/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://frendo.ch/#org","name":"Frendo","url":"https://frendo.ch/","legalName":"FizzEat Sàrl","email":"contact@frendo.ch","address":{"@type":"PostalAddress","streetAddress":"Rue de Fribourg 3","postalCode":"1201","addressLocality":"Genève","addressCountry":"CH"}},{"@type":"SoftwareApplication","name":"Frendo","url":"https://frendo.ch/de/","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","inLanguage":["fr","en","de","it","es"],"description":"Auf allen sozialen Netzwerken eines Geschäfts gleichzeitig veröffentlichen und den Google-Eintrag aktuell halten.","publisher":{"@id":"https://frendo.ch/#org"},"offers":{"@type":"Offer","price":"20","priceCurrency":"CHF","description":"20 CHF pro Monat, bis zu 4 Konten pro Netzwerk. 60 Tage Testphase ohne Kreditkarte."}}]}</script>
+</head>
+<body>
+<script>
+/* ---- Garde-fou de dossier -------------------------------------------------
+   L'application et le site s'appellent tous deux index.html. Depose dans le
+   mauvais depot, l'un remplace l'autre sans bruit : GitHub Desktop le montre
+   en rouge, mais une ligne rouge peut passer inapercue. Alors le fichier se
+   defend lui-meme : il connait l'adresse ou il doit vivre, et s'il se reveille
+   ailleurs il le dit au lieu de se faire passer pour l'autre. */
+(function () {
+  var h = location.hostname;
+  if (h !== "app.frendo.ch") return;
+  var d = document.createElement("div");
+  d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#8a1c13;color:#fff;"
+    + "font:600 14px/1.5 system-ui,sans-serif;padding:14px 18px;text-align:center;";
+  d.textContent = "⚠ Mauvais dossier : ceci est une page du site frendo.ch, deposee par erreur dans le depot de l'application (poster). Remettez le index.html de l'application dans poster/public.";
+  document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(d); });
+  if (document.body) document.body.appendChild(d);
+})();
+</script>
+
+<header><div class="wrap">
+  <div class="logo"></div>
+  <div class="nom serif">Frendo</div>
+  <nav>
+    <a href="/de/">Start</a>
+    <a href="/de/fonctions.html">Funktionen</a>
+    <a href="/de/conditions.html">Bedingungen</a>
+    <a href="/de/confidentialite.html">Datenschutz</a>
+    <span class="langues" style="margin-left:4px;white-space:nowrap;">
+      <a href="/?l=fr" hreflang="fr" data-lang="fr">Français</a><span class="sep">·</span><a href="/en/?l=en" hreflang="en" data-lang="en">English</a><span class="sep">·</span><span aria-current="true">Deutsch</span><span class="sep">·</span><a href="/it/?l=it" hreflang="it" data-lang="it">Italiano</a><span class="sep">·</span><a href="/es/?l=es" hreflang="es" data-lang="es">Español</a>
+    </span>
+  </nav>
+</div></header>
+
+<div style="background:#1E2127;border-bottom:1px solid #3A3F48;">
+  <div class="wrap" style="padding:11px 20px;text-align:center;font-size:13.5px;color:#AAB1BB;">
+    🔧 <strong style="color:#E7E9ED;">Frendo öffnet bald.</strong>
+    Die ersten Zugänge erfolgen auf Einladung — hinterlassen Sie uns Ihre Adresse, wir melden uns.
+  </div>
+</div>
+<section><div class="wrap" style="text-align:center;padding-top:16px;">
+  <h1 class="serif">Alle Ihre Netzwerke,<br>mit einem einzigen Klick.</h1>
+  <p style="font-size:18px;color:var(--muted);max-width:560px;margin:18px auto 0;">
+    Ein Foto, ein Video, ein Text. Ein Klick. Frendo veröffentlicht gleichzeitig auf Facebook, Instagram, TikTok, YouTube, Threads, Bluesky und in Ihrem Google-Eintrag — Feed, Story und Reel inbegriffen.
+  </p>
+  <p style="font-size:16px;color:var(--muted);max-width:520px;margin:16px auto 0;">
+    Schluss damit, dasselbe Seite für Seite und Format für Format erneut zu posten: Sie gewinnen Ihre Abende für Ihr Geschäft zurück.
+  </p>
+  <form id="inscription" class="inscr" style="margin-top:30px;" novalidate="">
+    <input type="email" id="inscr-email" name="email" placeholder="ihre@adresse.ch" autocomplete="email" required="">
+    <input type="text" class="piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="btn" id="inscr-btn">🔔 Meinen Platz reservieren</button>
+  </form>
+  <p class="reponse muted" id="inscr-msg" role="status" aria-live="polite"></p>
+  <p class="muted" style="font-size:13.5px;margin-top:12px;">
+    60 Tage gratis zum Start · ohne Kreditkarte · ohne Verpflichtung
+  </p>
+  <p class="muted" style="font-size:13.5px;margin-top:16px;">
+    In Genf entworfen und entwickelt · Support auf Deutsch, von der Person, die es geschrieben hat
+  </p>
+</div></section>
+
+<section><div class="wrap" style="text-align:center;">
+  <h2 class="serif">Hier: 11 Konten und 21 Beiträge. Ein einziger Handgriff.</h2>
+  <p class="muted" style="font-size:15px;max-width:520px;margin:0 auto;">
+    Das ist das Beispiel eines Geschäfts, keine Grenze: Haben Sie zwanzig, ist es derselbe Handgriff. Nichts ist beschleunigt oder geschnitten — so lange dauert es wirklich, von der Fotoauswahl bis zum letzten bedienten Netzwerk.
+  </p>
+  <div class="demo">
+    <video controls="" playsinline="" preload="none" poster="/media/demo-poster.jpg" width="720" height="1280" aria-label="Démonstration de Frendo">
+      <source src="/media/demo.mp4" type="video/mp4">
+      Ihr Browser kann dieses Video nicht abspielen.
+    </video>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Was Frendo für Sie erledigt</h2>
+  <div class="grille">
+    <div class="carte">
+      <h3>Überall auf einmal veröffentlichen</h3>
+      <p>Foto, Video, Karussell. Stories, Reels, Feed. Jedes Netzwerk erhält das richtige Format, ohne dass Sie daran denken müssen.</p>
+    </div>
+    <div class="carte">
+      <h3>Planen und wiederholen</h3>
+      <p>Eine Story, die eine Woche lang alle zwei Tage erscheint, stellt man einmal ein. Frendo kümmert sich danach darum, auch bei geschlossener App.</p>
+    </div>
+    <div class="carte">
+      <h3>Antworten, ohne die App zu verlassen</h3>
+      <p>Messenger, Instagram-Direktnachrichten, Kommentare — und alle Ihre Google-Bewertungen, die Sie direkt in Frendo beantworten, ohne ein Google-Konto erneut zu öffnen.</p>
+    </div>
+    <div class="carte">
+      <h3>Moderieren, ohne zehn Tabs zu öffnen</h3>
+      <p>Einen unpassenden Kommentar ausblenden, löschen, jemanden Beleidigenden sperren. Mit zwei Tipps, auf Facebook wie auf Instagram.</p>
+    </div>
+    <div class="carte">
+      <h3>Ihre Schliesstage</h3>
+      <p>Ein Feiertag, eine Ferienwoche: Sie kreuzen die Daten an, und Ihr Google-Eintrag ist überall aktuell, mit einem Handgriff.</p>
+    </div>
+    <div class="carte">
+      <h3>Aus Fotos ein Reel</h3>
+      <p>Zwei bis zehn Fotos werden zu einem Hochkantvideo — unscharfer Hintergrund, Überblendungen, Musik. Sie veröffentlichen ein Reel, ohne je eine Schnitt-App zu öffnen.</p>
+    </div>
+    <div class="carte">
+      <h3>Wissen, was bei Ihnen funktioniert</h3>
+      <p>Welcher Tag, welche Uhrzeit, welches Format. Frendo vergleicht Ihre eigenen Beiträge und benennt den besten — statt Sie in Reichweiten und Impressionen zu ertränken.</p>
+    </div>
+    <div class="carte">
+      <h3>Prüfen, dass es wirklich raus ist</h3>
+      <p>Eine Minute nach jedem Beitrag liest Frendo seine eigenen Sendungen nach und sagt Ihnen, was wirklich online ist. Keine Überraschung am nächsten Tag.</p>
+    </div>
+  </div>
+  <p style="margin-top:24px;"><a href="/de/fonctions.html" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;">Alles, was Frendo kann, im Detail →</a></p>
+  <div class="reseaux">
+    <span class="puce">Facebook</span><span class="puce">Instagram</span><span class="puce">TikTok</span>
+    <span class="puce">YouTube</span><span class="puce">Threads</span><span class="puce">Bluesky</span>
+    <span class="puce">Google-Eintrag</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">In der Schweiz gemacht, zum Preis der anderen</h2>
+  <p class="muted" style="font-size:14.5px;margin:-6px 0 4px;">
+    Ein einfacher Preis, ohne böse Überraschungen.
+  </p>
+  <div class="prix">
+    <div class="gros">20 <span>CHF / Monat</span></div>
+    <p style="margin-top:10px;font-size:15px;">Für <b>alle</b> Ihre Netzwerke. Und anderswo? Schauen Sie nach.</p>
+    <p style="margin-top:14px;color:var(--muted);">
+      Alle Netzwerke, bis zu 4 Konten pro Netzwerk. Ein Laden mit einer Facebook-Seite, einem Instagram, einem TikTok und einem Google-Eintrag liegt locker darunter.
+    </p>
+    <p style="margin-top:22px;"><a class="btn" href="#inscription">Benachrichtigt werden, wenn es öffnet</a></p>
+    <p class="muted" style="font-size:13.5px;margin-top:12px;">
+      60 Tage gratis zum Start · keine Kreditkarte nötig · jederzeit kündbar
+    </p>
+    <p class="muted" style="font-size:12.5px;margin-top:14px;">
+      Sie haben bereits einen Zugang? <a href="https://app.frendo.ch" style="color:#AAB1BB;">Hier anmelden</a>.
+    </p>
+  </div>
+  <table>
+    <tbody><tr><td>Bis zu 4 Konten pro Netzwerk</td><td>20 CHF / Monat</td></tr>
+    <tr><td>Bis zu 8 Konten pro Netzwerk</td><td>38 CHF / Monat</td></tr>
+    <tr><td>Bis zu 12 Konten pro Netzwerk</td><td>54 CHF / Monat</td></tr>
+    <tr><td>Darüber hinaus</td><td><a href="mailto:contact@frendo.ch" style="color:var(--ink);">Schreiben Sie uns</a></td></tr>
+  </tbody></table>
+  <p class="muted" style="font-size:14px;margin-top:18px;">
+    Ein Betrieb mit einer Facebook-Seite, einem Instagram, einem TikTok, einem YouTube-Kanal und einem Google-Eintrag bleibt bequem in der ersten Zeile. Nichts wird pro Beitrag oder pro Nutzer verrechnet.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Von einem Händler gemacht, für Händler</h2>
+  <p style="color:var(--muted);">
+    Frendo entstand hinter einer Ladentheke in Genf. Dreissig Jahre Detailhandel, bis zu drei Läden und ein Bar-Restaurant gleichzeitig am Leben zu halten — und jeden Abend dieselbe Plackerei: dasselbe auf sechs Netzwerken erneut posten, Seite für Seite, Format für Format. Was jeden Abend eine Stunde dauerte, dauert jetzt ein paar Minuten. Hunderte Stunden im Jahr, die dem Geschäft zurückgegeben werden.
+  </p>
+  <p style="color:var(--ink);margin-top:14px;font-size:16.5px;">
+    Und zum ersten Mal seit dreissig Jahren macht das Veröffentlichen Freude.
+  </p>
+  <p style="color:var(--muted);margin-top:14px;">
+    Schweizer Firma, in der Schweiz entworfen, Support auf Deutsch. Ein in die App eingebauter Assistent beantwortet gängige Fragen sofort; für alles andere antwortet Ihnen die Person, die Frendo geschrieben hat. Kein Callcenter, keine teure Nummer.
+  </p>
+  <p style="margin-top:24px;"><a class="btn btn-clair" href="mailto:contact@frendo.ch">Schreiben Sie uns</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Ein Werkzeug, das sich weiterentwickelt</h2>
+  <p style="color:var(--muted);">
+    Die Netzwerke ändern sich alle sechs Monate: ein Format erscheint, eine Regel fällt, ein neues Netzwerk taucht aus dem Nichts auf. Frendo zieht mit — das ist die Arbeit. Viele Werkzeuge bewegen sich nach dem Verkauf jahrelang nicht; wir wissen, wie sich das anfühlt, wir waren Kunden, bevor wir Anbieter wurden.
+  </p>
+  <p style="color:var(--muted);margin-top:14px;">
+    Verbesserungen sind im Abonnement enthalten: Sie kosten nichts extra und führen zu keinem anderen Tarif.
+  </p>
+  <p style="color:var(--muted);margin-top:14px;">
+    Und wenn Ihnen etwas fehlt, schreiben Sie uns. So sind die Funktionen auf dieser Seite entstanden — aus einem Bedürfnis an der Theke, nicht aus einer Sitzung.
+  </p>
+</div></section>
+
+<section><div class="wrap" style="text-align:center;padding:40px 0 10px;border:none;">
+  <p class="serif" style="font-size:clamp(20px,4vw,26px);color:var(--ink);">Alle Ihre Netzwerke. Ein einziger Freund.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink);">Frendo</strong> — ein Dienst der FizzEat Sàrl, Rue de Fribourg 3, 1201 Genf, Schweiz.</p>
+  <p style="margin-top:8px;">
+    <a href="/de/conditions.html">Nutzungsbedingungen</a> ·
+    <a href="/de/confidentialite.html">Datenschutzerklärung</a> ·
+    <a href="/de/securite.html">Eine Schwachstelle melden</a> ·
+    <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>
+  </p>
+</div></footer>
+<script>
+/* Le formulaire d'attente. Trois etats et pas un de plus : au repos, en
+   cours, repondu. Le bouton se desactive pendant l'envoi, sinon un visiteur
+   impatient clique trois fois et s'inscrit trois fois. */
+(function () {
+  var f = document.getElementById("inscription");
+  if (!f) return;
+  var champ = document.getElementById("inscr-email");
+  var bouton = document.getElementById("inscr-btn");
+  var msg = document.getElementById("inscr-msg");
+  var fini = false;
+
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (fini) return;
+    var email = (champ.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      msg.textContent = "Vérifiez votre adresse : il manque quelque chose.";
+      champ.focus();
+      return;
+    }
+    var libelle = bouton.textContent;
+    bouton.disabled = true;
+    bouton.textContent = "Envoi…";
+    msg.textContent = "";
+    fetch("/api/liste", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, site: f.site.value || "" }),
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d && d.ok) {
+          fini = true;
+          f.style.display = "none";
+          msg.style.color = "var(--ink)";
+          msg.textContent = "C'est noté. Vous recevez un message de confirmation dans un instant.";
+        } else {
+          bouton.disabled = false;
+          bouton.textContent = libelle;
+          msg.textContent = (d && d.error) || "L'envoi a échoué. Écrivez-nous à contact@frendo.ch.";
+        }
+      })
+      .catch(function () {
+        bouton.disabled = false;
+        bouton.textContent = libelle;
+        msg.textContent = "Connexion impossible. Écrivez-nous à contact@frendo.ch.";
+      });
+  });
+})();
+</script>
+
+
+
+
+<script>
+/* Le choix de langue se memorise, pour qu'un retour au francais ne soit pas
+   renvoye aussitot vers la version precedente. */
+(function () {
+  var CLE = "frendo_site_langue";
+  var q = location.search.match(/[?&]l=(fr|en|de|it|es)/);
+  if (q) { try { localStorage.setItem(CLE, q[1]); } catch (e) {} }
+  var a = document.querySelectorAll("nav .langues a[data-lang]");
+  for (var i = 0; i < a.length; i++) {
+    a[i].addEventListener("click", function () {
+      try { localStorage.setItem(CLE, this.getAttribute("data-lang")); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

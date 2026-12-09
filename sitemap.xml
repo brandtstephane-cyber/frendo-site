@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://frendo.ch/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/de/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/it/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/es/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/fonctions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/fonctions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/en/fonctions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/fonctions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/de/fonctions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/fonctions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/it/fonctions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/fonctions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/es/fonctions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/fonctions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/fonctions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/conditions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/conditions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/en/conditions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/conditions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/de/conditions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/conditions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/it/conditions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/conditions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/es/conditions.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/conditions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/conditions.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/confidentialite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/en/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/confidentialite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/de/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/confidentialite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/it/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/confidentialite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/es/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/confidentialite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/securite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/securite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/en/securite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/securite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/de/securite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/securite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/it/securite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/securite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/es/securite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/securite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/securite.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+</urlset>

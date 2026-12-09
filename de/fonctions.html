@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frendo — alles, was die App kann</title>
+<meta name="description" content="Alles, was Frendo kann, im Detail: überall veröffentlichen, planen, wiederholen, Fotos in Video verwandeln, Nachrichten beantworten, den Google-Eintrag aktuell halten.">
+<meta property="og:title" content="Frendo — tout ce que fait l’application">
+<meta property="og:description" content="Le détail, fonction par fonction — et ce que Frendo ne fait pas encore.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#15171B; --ink:#E7E9ED; --muted:#8A9099; --border:#3A3F48;
+    --surface:#1E2127; --title:#AAB1BB; --grid:rgba(255,255,255,.04);
+    /* Le vert de Frendo, identique à celui de l'application et de l'accueil :
+       --menthe pour les traits, --menthe-vif pour le texte, qui doit rester lisible. */
+    --menthe:#17604F; --menthe-vif:#2E9C80; --accent:#2E9C80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  body{
+    background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;background-position:-1px -1px;
+    color:var(--ink);min-height:100vh;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .serif{font-family:'Space Grotesk',Georgia,serif;letter-spacing:.01em;}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px;}
+  .logo{width:104px;height:71px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDE2IDY5MCIgd2lkdGg9IjEwMTYiIGhlaWdodD0iNjkwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEZFOUNDIi8+PHN0b3Agb2Zmc2V0PSIwLjM1IiBzdG9wLWNvbG9yPSIjOEFFODk0Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRDZENTY2Ii8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjRjlCRjUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkU3QjQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+Cgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwtMTU4KSI+PHJlY3QgeD0iNCIgICB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iODU1IiB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iOTAiICB5PSIxNTgiIHdpZHRoPSI4NDQiIGhlaWdodD0iNjkwIiByeD0iMjU1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjE2MyIgeT0iMjQzIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjUxNiIgcng9IjE3NSIgZmlsbD0iIzAyMUM0MCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0gMjQ2IDQ5NyBBIDk1IDgyIDAgMCAxIDQyNCA0OTciLz4KPHBhdGggZD0iTSA2MDAgNDk3IEEgOTUgODIgMCAwIDEgNzc4IDQ5NyIvPgo8cGF0aCBkPSJNIDM5MiA1OTIgQSAxMzIgMTAwIDAgMCAwIDYzMiA1OTIiLz4KPC9nPjwvZz4KPC9zdmc+Cg==");background-size:contain;background-repeat:no-repeat;background-position:center;}
+  a{color:var(--ink);}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;gap:14px;}
+  header .nom{font-size:21px;font-weight:600;color:var(--ink);}
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;}
+  header nav a{color:var(--muted);text-decoration:none;}
+  header nav a:hover{color:var(--ink);}
+  /* Le choix de la langue, dans l'en-tete : un commercant alemanique qui
+     arrive ici doit pouvoir lire la page, pas la deviner. */
+  header nav .langues button{background:none;border:none;padding:0 2px;cursor:pointer;font:inherit;color:var(--muted);text-decoration:none;}
+  header nav .langues button:hover{color:var(--ink);}
+  header nav .langues button[aria-current="true"]{color:var(--accent);font-weight:600;cursor:default;}
+  header nav .langues .sep{color:#4A5059;padding:0 1px;}
+  .btn{display:inline-block;background:var(--menthe);color:#fff;padding:13px 26px;border-radius:999px;
+       font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-clair{background:transparent;color:var(--ink);border:1.5px solid var(--menthe);}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.15;font-weight:600;letter-spacing:-.01em;}
+  h2{font-size:clamp(21px,3.6vw,27px);font-weight:600;margin-bottom:14px;letter-spacing:-.005em;}
+  h3{font-size:16px;font-weight:600;margin-bottom:5px;}
+  p{color:var(--ink);}
+  .muted{color:var(--muted);}
+  section{padding:46px 0;border-top:1px solid var(--border);}
+  section:first-of-type{border-top:none;}
+  .grille{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:26px;}
+  .carte{background:var(--surface);border:1.5px solid var(--menthe);border-radius:16px;padding:20px;}
+  .carte p{font-size:14px;color:var(--muted);}
+  .prix{background:var(--surface);border:1.5px solid var(--menthe);border-radius:20px;padding:30px;text-align:center;}
+  .prix .gros{font-size:54px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+  .prix .gros span{font-size:19px;font-weight:500;color:var(--muted);}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;}
+  td{padding:9px 0;border-bottom:1px solid var(--border);}
+  td:last-child{text-align:right;font-weight:600;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  .reseaux{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .puce{border:1px solid var(--menthe);border-radius:999px;padding:7px 15px;font-size:14px;color:var(--muted);}
+  footer{padding:36px 0 56px;border-top:1px solid var(--border);margin-top:26px;font-size:13.5px;color:var(--muted);}
+  footer a{color:var(--muted);}
+  .doc h2{margin-top:34px;}
+  .doc h2:first-of-type{margin-top:0;}
+  .doc p,.doc li{font-size:15px;color:var(--ink);margin-bottom:12px;}
+  .doc ul{padding-left:20px;}
+  .doc .maj{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
+  @media (max-width:520px){ header .wrap{flex-wrap:wrap;} header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;} }
+  .bloc{margin-top:30px;}
+  .bloc h3{font-size:15.5px;color:var(--ink);margin-top:20px;}
+  .bloc p{font-size:14.5px;color:var(--muted);margin-top:4px;}
+  .fil{border-left:2px solid var(--menthe);padding-left:18px;}
+</style>
+
+<link rel="canonical" href="https://frendo.ch/de/fonctions.html">
+<link rel="alternate" hreflang="fr" href="https://frendo.ch/fonctions.html">
+<link rel="alternate" hreflang="en" href="https://frendo.ch/en/fonctions.html">
+<link rel="alternate" hreflang="de" href="https://frendo.ch/de/fonctions.html">
+<link rel="alternate" hreflang="it" href="https://frendo.ch/it/fonctions.html">
+<link rel="alternate" hreflang="es" href="https://frendo.ch/es/fonctions.html">
+<link rel="alternate" hreflang="x-default" href="https://frendo.ch/fonctions.html">
+</head>
+<body>
+<script>
+/* ---- Garde-fou de dossier -------------------------------------------------
+   L'application et le site s'appellent tous deux index.html. Depose dans le
+   mauvais depot, l'un remplace l'autre sans bruit : GitHub Desktop le montre
+   en rouge, mais une ligne rouge peut passer inapercue. Alors le fichier se
+   defend lui-meme : il connait l'adresse ou il doit vivre, et s'il se reveille
+   ailleurs il le dit au lieu de se faire passer pour l'autre. */
+(function () {
+  var h = location.hostname;
+  if (h !== "app.frendo.ch") return;
+  var d = document.createElement("div");
+  d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#8a1c13;color:#fff;"
+    + "font:600 14px/1.5 system-ui,sans-serif;padding:14px 18px;text-align:center;";
+  d.textContent = "⚠ Mauvais dossier : ceci est une page du site frendo.ch, deposee par erreur dans le depot de l'application (poster). Remettez le index.html de l'application dans poster/public.";
+  document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(d); });
+  if (document.body) document.body.appendChild(d);
+})();
+</script>
+
+<header><div class="wrap">
+  <div class="logo"></div>
+  <div class="nom serif">Frendo</div>
+  <nav>
+    <a href="/de/">Start</a>
+    <a href="/de/fonctions.html">Funktionen</a>
+    <a href="/de/conditions.html">Bedingungen</a>
+    <a href="/de/confidentialite.html">Datenschutz</a>
+    <span class="langues" style="margin-left:4px;white-space:nowrap;">
+      <a href="/fonctions.html?l=fr" hreflang="fr" data-lang="fr">Français</a><span class="sep">·</span><a href="/en/fonctions.html?l=en" hreflang="en" data-lang="en">English</a><span class="sep">·</span><span aria-current="true">Deutsch</span><span class="sep">·</span><a href="/it/fonctions.html?l=it" hreflang="it" data-lang="it">Italiano</a><span class="sep">·</span><a href="/es/fonctions.html?l=es" hreflang="es" data-lang="es">Español</a>
+    </span>
+  </nav>
+</div></header>
+
+<section><div class="wrap" style="padding-top:10px;">
+  <h1 class="serif" style="font-size:clamp(26px,5vw,38px);">Alles, was Frendo kann</h1>
+  <p class="muted" style="font-size:16.5px;margin-top:14px;max-width:580px;">
+    Im Detail, Funktion für Funktion. Und am Schluss das, was Frendo noch nicht kann — denn ein Werkzeug, das keine Grenzen kennt, ist unglaubwürdig.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Veröffentlichen</h2>
+  <div class="bloc fil">
+    <h3>Ein Versand, alle Netzwerke</h3>
+    <p>Sie schreiben einmal, kreuzen die Ziele an und senden. Facebook, Instagram, TikTok, YouTube, Threads, Bluesky, Google-Eintrag.</p>
+
+    <h3>Das richtige Format, ohne daran zu denken</h3>
+    <p>Story, Reel, Feed: Jedes Netzwerk hat eigene Regeln für Grösse, Länge und Format. Frendo wendet sie für Sie an und warnt Sie vor dem Senden, wenn etwas nicht durchgeht.</p>
+
+    <h3>Aus Fotos wird ein Video</h3>
+    <p>Wählen Sie zwei bis zehn Fotos, und Frendo fügt sie zu einem Hochkantvideo zusammen: unscharfer Hintergrund, leichter Zoom, Überblendungen, Musik nach Wahl. Sie veröffentlichen ein Reel, ohne je eine Schnitt-App geöffnet zu haben. Es entsteht auf Ihrem Gerät, nichts geht anderswohin.</p>
+
+    <h3>Das Instagram-Testreel</h3>
+    <p>Ein Häkchen, und Ihr Video wird nur Leuten gezeigt, die Ihnen nicht folgen. Kommt es an, spielt Instagram es danach Ihren Abonnenten aus; sonst bleibt es unauffällig. So können Sie ein neues Format wagen, ohne es Ihren Kunden aufzudrängen.</p>
+
+    <h3>Das Karussell</h3>
+    <p>Dieselben Fotos gehen auch als wischbares Karussell auf Instagram hinaus — für alle, die den Bilderstapel dem Video vorziehen.</p>
+
+    <h3>Ihre Signatur und Ihre Hashtags</h3>
+    <p>Einmal pro Seite geschrieben, bei jedem Beitrag ergänzt. Sie tippen sie nie wieder.</p>
+
+    <h3>Der automatische Kommentar</h3>
+    <p>Adresse, Öffnungszeiten, Link: Frendo postet sie direkt nach dem Beitrag als Kommentar. Die Bildunterschrift bleibt lesbar, und auf Instagram lässt sich der Link wenigstens kopieren.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Planen</h2>
+  <div class="bloc fil">
+    <h3>Der Schlachtplan, Ihr Händlerkalender</h3>
+    <p>Diktieren Sie Ihren Satz, wie er Ihnen einfällt — „Cola-Lieferung Dienstag 9 Uhr“ — und Frendo macht daraus den Termin: Tag, Uhrzeit, Titel. Sie finden ihn im Tagesband oder im Monatsraster wieder.</p>
+
+    <h3>Erinnerungen, die hartnäckig sind</h3>
+    <p>Setzen Sie beliebig viele auf denselben Termin: eine Woche vorher, am Vortag, zwei Stunden vorher. Der Alarm klingelt, bis Sie ihn stoppen, und Ihr Telefon meldet sich auch bei geschlossenem Frendo. Für das, was jedes Jahr wiederkehrt — die Saisonbestellung, die Versicherung, die Inventur — kreuzen Sie ein Kästchen an und denken nie wieder daran.</p>
+
+    <h3>Die Wiederholung</h3>
+    <p>Eine Story lebt vierundzwanzig Stunden: Die meisten Ihrer Kunden werden sie nie sehen. Stellen Sie ein, dass sie eine Woche lang alle zwei Tage erscheint — und vergessen Sie sie.</p>
+
+    <h3>Auch die Netzwerke, die nicht planen können</h3>
+    <p>TikTok, Threads und Bluesky bieten überhaupt keine Planung an, keiner Anwendung. Frendo übernimmt sie: Es hält Ihren Beitrag zurück und sendet ihn zur gewählten Zeit. Für Sie ist das Kästchen dasselbe wie bei den anderen Netzwerken.</p>
+
+    <h3>Auch bei geschlossener App</h3>
+    <p>Ein Roboter veröffentlicht, auf dem Server. Ihr Telefon darf ausgeschaltet sein.</p>
+
+    <h3>Der Hinweis auf das, was wartet</h3>
+    <p>Beim Öffnen von Frendo sagt Ihnen ein Kasten in einer Zeile, was noch zu erledigen ist: drei Nachrichten, zwei Kommentare, eine Bewertung. Während Sie schreiben, schweigt er — nichts ist lästiger als ein Fenster, das mitten im Satz aufgeht — und „später“ heisst zwei Stunden, nicht zehn Sekunden. Eine Nachricht, die eintrifft, während Sie in der App sind, meldet sich mit zwei dezenten Tönen.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Antworten</h2>
+  <div class="bloc fil">
+    <h3>Ein einziger Posteingang</h3>
+    <p>Messenger, Instagram-Direktnachrichten, Kommentare unter Ihren Beiträgen, Google-Bewertungen und Ihre E-Mails: Alles landet am selben Ort, und Sie antworten vom selben Bildschirm aus.</p>
+
+    <h3>Ihre E-Mails, im selben Posteingang</h3>
+    <p>Verbinden Sie die Adresse Ihres Geschäfts — bis zu fünf Adressen, wenn Sie mehrere haben. Tippen Sie sie ein, Frendo erkennt Ihren Anbieter und füllt die Einstellungen selbst aus; Sie geben nur noch das Postfach-Passwort an. Ihre Nachrichten erscheinen neben Messenger und den Google-Bewertungen, und Ihre Antwort geht von Ihrer eigenen Adresse aus. Eine E-Mail, die Sie aus Frendo beantwortet haben, gilt in Ihrem Postfach als gelesen: Sie finden sie abends nicht wieder in Fettschrift.</p>
+
+    <h3>Mit einer Startlinie neu beginnen</h3>
+    <p>Ein Geschäftspostfach schleppt oft Tausende nie geöffneter Nachrichten mit sich — Jahre voller Werbung und Tage ohne Zeit. Das holt niemand mehr auf, und einen Zähler, den man nicht auf null bringen kann, schaut man irgendwann nicht mehr an. Eine Schaltfläche zieht eine Startlinie: Frendo schaut sich nichts Älteres mehr an. Ihre alten Nachrichten bleiben beim Anbieter unberührt, sie werden nur nicht mehr gezählt. Sie verschieben die Linie, wann Sie wollen, oder entfernen sie.</p>
+
+    <h3>Die KI schreibt die Antwort für Sie</h3>
+    <p>Sie schreiben „nein“, und Frendo macht daraus eine vollständige, höfliche Antwort, mit dem Vornamen des Kunden und der Frage, auf die er wartet. Sie diktieren zwischen zwei Kunden in Eile: Rechtschreibung und Zeichensetzung werden geradegerückt. Sie erfindet nie einen Preis, ein Datum oder ein Versprechen, das Sie nicht geschrieben haben.</p>
+
+    <h3>Eine E-Mail ist keine Messenger-Nachricht</h3>
+    <p>Drei knappe Sätze passen zu Instagram. Auf eine Bewerbung per E-Mail wirken sie schroff. Frendo erkennt den Unterschied von selbst: dem Kunden, der auf Messenger schreibt, eine kurze, freundliche Antwort; dem, der per E-Mail schreibt, einen richtigen Brief, mit Dank und Schlussformel. Dieselbe Grundregel in beiden Fällen — nichts, was nicht in dem steht, was Sie geschrieben haben.</p>
+
+    <h3>Google-Bewertungen: Sie antworten aus Frendo</h3>
+    <p>Alle Ihre Bewertungen landen in der App, und Ihre Antwort geht direkt von dort hinaus. Kein Google-Konto erneut öffnen, kein Passwort suchen, nichts von einem Bildschirm zum anderen kopieren. Eine Bewertung gemeldet, eine Antwort geschrieben, erledigt — und Google hebt Betriebe hervor, die antworten.</p>
+
+    <h3>Moderieren mit zwei Tipps</h3>
+    <p>Einen unpassenden Kommentar ausblenden, ihn löschen, jemanden Beleidigenden sperren — auf Facebook wie auf Instagram, ohne zehn Tabs zu öffnen.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Ihr Google-Eintrag</h2>
+  <div class="bloc fil">
+    <h3>Wonach Ihre Kunden suchen</h3>
+    <p>Der Google-Eintrag ist das, was erscheint, wenn jemand „in meiner Nähe“ sucht. Für ein Quartiergeschäft bringt er oft am meisten — und er ist gratis.</p>
+
+    <h3>Beiträge und Galerie</h3>
+    <p>Ihre Neuigkeiten im eigenen Tab, Ihre Videos in der Galerie — dem meistbetrachteten Teil des Eintrags. Frendo kann ältere nach einigen Tagen automatisch entfernen, damit das beste nicht unter vierzig anderen begraben wird.</p>
+
+    <h3>Ausserordentliche Schliessungen</h3>
+    <p>Ein Feiertag, eine Ferienwoche, eine Inventur: Sie wählen die Daten, der Eintrag kündigt es an. Ihre gewohnten Öffnungszeiten werden nie angetastet — sie gelten am nächsten Tag von selbst wieder.</p>
+
+    <h3>Jedes Geschäft schliesst, wenn es für es gilt</h3>
+    <p>Ein Bahnhofsladen öffnet 365 Tage im Jahr; zwanzig Kilometer weiter schreibt das kantonale Gesetz die Schliessung an Feiertagen vor. Darum hat jedes Geschäft seine eigene Karte, seine eigenen Daten und seine eigene Schaltfläche: Das eine zu schliessen schliesst nie das andere. Und sobald die Schliessung hinausgegangen ist, liest Frendo den Eintrag bei Google nach und sagt Ihnen, ob sie wirklich dort steht — das Nachlesen zählt, nicht das Senden.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Prüfen</h2>
+  <div class="bloc fil">
+    <h3>Frendo liest seine eigenen Sendungen nach</h3>
+    <p>Eine Minute nach jeder Veröffentlichung geht Frendo zurück ins Netzwerk und prüft, ob sie wirklich dort ist. Ein grüner Punkt und ein Link erscheinen im Verlauf, vor Ihren Augen, ohne dass Sie etwas tun. Hat das Netzwerk sie abgelehnt, erfahren Sie es sofort und nicht am nächsten Tag von einem Kunden.</p>
+
+    <h3>Das Fehlerprotokoll</h3>
+    <p>Wenn ein Netzwerk etwas ablehnt, sehen Sie die genaue Meldung, die es zurückgeschickt hat, statt Schweigen.</p>
+
+    <h3>Einen Beitrag überall zurückziehen</h3>
+    <p>Ein falscher Preis, ein unpassendes Foto: Eine Schaltfläche zieht den Beitrag aus allen Netzwerken zurück, in die er gegangen ist — Facebook, Instagram, Threads, Bluesky, YouTube und Ihr Google-Eintrag. Frendo sagt Ihnen vorher, was es nicht zurückziehen kann, und die Zeile bleibt oben im Verlauf, bis Sie sie erledigt haben.</p>
+
+    <h3>Verbindungen, die zu erneuern sind</h3>
+    <p>Eine Autorisierung läuft irgendwann immer ab. Ein Hinweisband meldet es Ihnen, bevor Ihre Beiträge ins Leere zu fallen beginnen.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Verstehen, was funktioniert</h2>
+  <div class="bloc fil">
+    <h3>Keine Zähler, eine Antwort</h3>
+    <p>Die meisten Werkzeuge servieren Ihnen Reichweite und Impressionen. Das schmeichelt, sagt aber nicht, was Sie Montagmorgen tun sollen.</p>
+
+    <h3>Welcher Tag, welche Uhrzeit, welches Format</h3>
+    <p>Frendo vergleicht Ihre eigenen Beiträge und berechnet Ihre Durchschnitte nach Format — Video, Foto, Karussell, Text —, nach Wochentag und nach Zeitfenster. Dann benennt es das beste. Bei Ihnen, nicht bei einem als Beispiel zitierten amerikanischen Geschäft.</p>
+
+    <h3>Netzwerk für Netzwerk</h3>
+    <p>Ein Netzwerk, in dem Sie noch niemanden haben, würde alle Durchschnitte nach unten ziehen. Darum können Sie die Ergebnisse Netzwerk für Netzwerk lesen, um Vergleichbares zu vergleichen.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Künstliche Intelligenz, mit Mass</h2>
+  <div class="bloc fil">
+    <h3>Korrigieren, nicht erfinden</h3>
+    <p>Die Schaltfläche „Text verbessern“ korrigiert die Rechtschreibung und strafft die Sätze. Sie fügt kein Produkt, keinen Preis und kein Versprechen hinzu, das Sie nicht geschrieben haben. Im Schaufenster eines Geschäfts ist erfundener Text ein Risiko, kein Dienst.</p>
+
+    <h3>Höflichkeit ist keine Erfindung</h3>
+    <p>In Ihren Antworten an Kunden ergänzt Frendo die Begrüssung, den Dank und die Schlussformel. Das ist Ton, nicht Information. Die Grenze bleibt dieselbe: kein erfundener Grund für eine Absage, kein Liefertermin, kein „ich melde mich, sobald es da ist“, wenn Sie es nicht geschrieben haben.</p>
+
+    <h3>Ein Assistent, der die App kennt</h3>
+    <p>Eine Frage um neun Uhr abends an einem Samstag? Die Schaltfläche „Brauchen Sie Hilfe?“ antwortet sofort. Und wenn er es nicht weiss, sagt er es, statt zu fabulieren.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">In fünf Sprachen</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Frendo folgt der Sprache Ihres Telefons: Ein Händler in Zürich öffnet den Link und liest alles auf Deutsch, ohne etwas eingestellt zu haben. Französisch, Englisch, Deutsch, Italienisch, Spanisch — die Wahl wird auch im Anmeldebildschirm angeboten und bleibt in den Einstellungen, um sie später zu ändern.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    Der Assistent antwortet in Ihrer Sprache, und die Daten werden so geschrieben wie bei Ihnen. Das ist keine darübergelegte maschinelle Übersetzung: Jeder Satz der Anwendung wurde in allen fünf Sprachen geschrieben.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Mehrere Betriebe</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Zwei Läden, ein Restaurant, eine Filiale: Jeder behält seine Seiten, seinen Verlauf und seine Zahlen. Bis zu vier Konten pro Netzwerk sind im Grundpreis enthalten — vier Facebook-Seiten, vier Instagram, vier TikTok und so weiter.
+  </p>
+  <div class="reseaux">
+    <span class="puce">Facebook</span><span class="puce">Instagram</span><span class="puce">TikTok</span>
+    <span class="puce">YouTube</span><span class="puce">Threads</span><span class="puce">Bluesky</span>
+    <span class="puce">Google-Eintrag</span>
+  </div>
+  <h3>Hinzufügen, umbenennen, entfernen</h3>
+  <p class="muted" style="font-size:14.5px;">
+    Jede Kontokarte trägt ein einziges unauffälliges Zahnrad neben dem Namen. Es öffnet ein kleines Feld: umbenennen — zwei Filialen derselben Marke heissen oft gleich, nur das Kürzel unterscheidet sie —, das Profil oder den Kanal öffnen und, unten abgesetzt, das Konto aus Frendo entfernen. Unter jedem Netzwerk eine Schaltfläche, um ein weiteres zu verbinden.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    Entfernen löscht im Netzwerk nie etwas: Bei TikTok, YouTube, Bluesky und dem Google-Eintrag vergisst Frendo die Autorisierung, und Sie verbinden sie wieder, wann Sie wollen; bei Facebook, Instagram und Threads, die über eine einzige Meta-Autorisierung kommen, wird die Seite in Frendo einfach ausgeblendet. Eine Zeile „Entfernte Konten anzeigen“ holt sie zurück.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Kein Passwort</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Sie geben Ihre Adresse ein, erhalten einen Link, klicken: Sie sind in Frendo. Nichts zu merken, nichts auf einen Zettel hinter der Kasse zu schreiben, nichts an einem Sonntagabend wiederherzustellen. Und Sie bleiben drei Monate angemeldet: Sie öffnen Frendo, Sie sind drin.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    Es ist auch sicherer als ein Passwort. Bei uns gibt es keines zu stehlen, und ein abgefangener Link ist wertlos: Er verfällt nach dreissig Minuten und funktioniert nur einmal.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Was Sie brauchen, bevor Sie anfangen</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Nicht jedes Netzwerk öffnet seine Türen gleich, und das weiss man besser vor der Anmeldung als danach.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    <b>Facebook und Instagram:</b> Sie brauchen eine professionelle Seite und ein professionelles Instagram-Konto, das mit dieser Seite verknüpft ist. Ein persönliches Facebook-Profil kann nicht verwendet werden — Meta erlaubt das keiner App, nicht nur Frendo nicht. Eine Seite zu erstellen ist gratis und dauert fünf Minuten. <b>Threads</b> folgt dem Instagram, an das es gebunden ist.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    <b>Google-Eintrag:</b> Sie brauchen einen Unternehmenseintrag. Ein Betrieb ohne Lokal kann einen als „Einzugsgebiet“ eröffnen, eine Privatperson jedoch nicht.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    <b>TikTok, YouTube und Bluesky:</b> ein gewöhnliches Konto genügt, auch ein persönliches. YouTube verlangt lediglich, dass ein Kanal existiert.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    Die App weist bei jedem Netzwerk im Moment des Verbindens darauf hin, und wenn Sie keine Facebook-Seite haben, sagt sie es Ihnen klar, statt Sie warten zu lassen.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Was Frendo nicht kann</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Kein Export Ihrer Zahlen, kein Vergleich mit den Seiten Ihrer Konkurrenz, keine Auswertung bezahlter Werbung. Keine Teamarbeit und keine Freigabekette vor dem Veröffentlichen. Kein LinkedIn, kein X, kein Pinterest. Und TikTok- und YouTube-Kommentare werden, wie Threads- und Bluesky-Antworten, weiterhin in der App des jeweiligen Netzwerks gelesen.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:14px;">
+    Eine Grenze ist nicht die unsere: TikTok lässt keine Anwendung einen Beitrag löschen. Frendo sagt es Ihnen und schickt Sie zu TikTok. Kein Werkzeug kann es besser, und wer Ihnen das Gegenteil verspricht, hat es nicht versucht.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:14px;">
+    Diese Liste ist nicht in Stein gemeisselt. Die Netzwerke ändern sich alle sechs Monate, und Frendo zieht mit: Verbesserungen sind im Abonnement enthalten, sie kosten nichts extra. Wenn eine dieser Grenzen Sie behindert, sagen Sie es — so sind die Funktionen auf dieser Seite entstanden.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:14px;">
+    Frendo will es nicht mit Agenturwerkzeugen aufnehmen. Es tut das, was ein Händler wirklich tut — ein Video, fünf Netzwerke, der Google-Eintrag aktuell gehalten — zum Preis eines einzigen Kanals anderswo.
+  </p>
+  <p style="margin-top:26px;">
+    <a class="btn" href="mailto:contact@frendo.ch?subject=Pr%C3%A9venez-moi%20de%20l%27ouverture%20de%20Frendo">Benachrichtigt werden, wenn es öffnet</a>
+    &nbsp;
+    <a class="btn btn-clair" href="/de/">Zurück zur Startseite</a>
+  </p>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink);">Frendo</strong> — ein Dienst der FizzEat Sàrl, Rue de Fribourg 3, 1201 Genf, Schweiz.</p>
+  <p style="margin-top:8px;">
+    <a href="/de/conditions.html">Nutzungsbedingungen</a> ·
+    <a href="/de/confidentialite.html">Datenschutzerklärung</a> ·
+    <a href="/de/securite.html">Eine Schwachstelle melden</a> ·
+    <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>
+  </p>
+</div></footer>
+
+
+
+<script>
+/* Le choix de langue se memorise, pour qu'un retour au francais ne soit pas
+   renvoye aussitot vers la version precedente. */
+(function () {
+  var CLE = "frendo_site_langue";
+  var q = location.search.match(/[?&]l=(fr|en|de|it|es)/);
+  if (q) { try { localStorage.setItem(CLE, q[1]); } catch (e) {} }
+  var a = document.querySelectorAll("nav .langues a[data-lang]");
+  for (var i = 0; i < a.length; i++) {
+    a[i].addEventListener("click", function () {
+      try { localStorage.setItem(CLE, this.getAttribute("data-lang")); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

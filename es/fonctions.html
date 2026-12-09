@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frendo — todo lo que hace</title>
+<meta name="description" content="El detalle, función por función. Y al final, lo que Frendo todavía no hace.">
+<meta property="og:title" content="Frendo — tout ce que fait l’application">
+<meta property="og:description" content="Le détail, fonction par fonction — et ce que Frendo ne fait pas encore.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#15171B; --ink:#E7E9ED; --muted:#8A9099; --border:#3A3F48;
+    --surface:#1E2127; --title:#AAB1BB; --grid:rgba(255,255,255,.04);
+    /* Le vert de Frendo, identique à celui de l'application et de l'accueil :
+       --menthe pour les traits, --menthe-vif pour le texte, qui doit rester lisible. */
+    --menthe:#17604F; --menthe-vif:#2E9C80; --accent:#2E9C80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  body{
+    background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;background-position:-1px -1px;
+    color:var(--ink);min-height:100vh;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .serif{font-family:'Space Grotesk',Georgia,serif;letter-spacing:.01em;}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px;}
+  .logo{width:104px;height:71px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDE2IDY5MCIgd2lkdGg9IjEwMTYiIGhlaWdodD0iNjkwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEZFOUNDIi8+PHN0b3Agb2Zmc2V0PSIwLjM1IiBzdG9wLWNvbG9yPSIjOEFFODk0Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRDZENTY2Ii8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjRjlCRjUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkU3QjQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+Cgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwtMTU4KSI+PHJlY3QgeD0iNCIgICB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iODU1IiB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iOTAiICB5PSIxNTgiIHdpZHRoPSI4NDQiIGhlaWdodD0iNjkwIiByeD0iMjU1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjE2MyIgeT0iMjQzIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjUxNiIgcng9IjE3NSIgZmlsbD0iIzAyMUM0MCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0gMjQ2IDQ5NyBBIDk1IDgyIDAgMCAxIDQyNCA0OTciLz4KPHBhdGggZD0iTSA2MDAgNDk3IEEgOTUgODIgMCAwIDEgNzc4IDQ5NyIvPgo8cGF0aCBkPSJNIDM5MiA1OTIgQSAxMzIgMTAwIDAgMCAwIDYzMiA1OTIiLz4KPC9nPjwvZz4KPC9zdmc+Cg==");background-size:contain;background-repeat:no-repeat;background-position:center;}
+  a{color:var(--ink);}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;gap:14px;}
+  header .nom{font-size:21px;font-weight:600;color:var(--ink);}
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;}
+  header nav a{color:var(--muted);text-decoration:none;}
+  header nav a:hover{color:var(--ink);}
+  /* Le choix de la langue, dans l'en-tete : un commercant alemanique qui
+     arrive ici doit pouvoir lire la page, pas la deviner. */
+  header nav .langues button{background:none;border:none;padding:0 2px;cursor:pointer;font:inherit;color:var(--muted);text-decoration:none;}
+  header nav .langues button:hover{color:var(--ink);}
+  header nav .langues button[aria-current="true"]{color:var(--accent);font-weight:600;cursor:default;}
+  header nav .langues .sep{color:#4A5059;padding:0 1px;}
+  .btn{display:inline-block;background:var(--menthe);color:#fff;padding:13px 26px;border-radius:999px;
+       font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-clair{background:transparent;color:var(--ink);border:1.5px solid var(--menthe);}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.15;font-weight:600;letter-spacing:-.01em;}
+  h2{font-size:clamp(21px,3.6vw,27px);font-weight:600;margin-bottom:14px;letter-spacing:-.005em;}
+  h3{font-size:16px;font-weight:600;margin-bottom:5px;}
+  p{color:var(--ink);}
+  .muted{color:var(--muted);}
+  section{padding:46px 0;border-top:1px solid var(--border);}
+  section:first-of-type{border-top:none;}
+  .grille{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:26px;}
+  .carte{background:var(--surface);border:1.5px solid var(--menthe);border-radius:16px;padding:20px;}
+  .carte p{font-size:14px;color:var(--muted);}
+  .prix{background:var(--surface);border:1.5px solid var(--menthe);border-radius:20px;padding:30px;text-align:center;}
+  .prix .gros{font-size:54px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+  .prix .gros span{font-size:19px;font-weight:500;color:var(--muted);}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;}
+  td{padding:9px 0;border-bottom:1px solid var(--border);}
+  td:last-child{text-align:right;font-weight:600;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  .reseaux{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .puce{border:1px solid var(--menthe);border-radius:999px;padding:7px 15px;font-size:14px;color:var(--muted);}
+  footer{padding:36px 0 56px;border-top:1px solid var(--border);margin-top:26px;font-size:13.5px;color:var(--muted);}
+  footer a{color:var(--muted);}
+  .doc h2{margin-top:34px;}
+  .doc h2:first-of-type{margin-top:0;}
+  .doc p,.doc li{font-size:15px;color:var(--ink);margin-bottom:12px;}
+  .doc ul{padding-left:20px;}
+  .doc .maj{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
+  @media (max-width:520px){ header .wrap{flex-wrap:wrap;} header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;} }
+  .bloc{margin-top:30px;}
+  .bloc h3{font-size:15.5px;color:var(--ink);margin-top:20px;}
+  .bloc p{font-size:14.5px;color:var(--muted);margin-top:4px;}
+  .fil{border-left:2px solid var(--menthe);padding-left:18px;}
+</style>
+
+<link rel="canonical" href="https://frendo.ch/es/fonctions.html">
+<link rel="alternate" hreflang="fr" href="https://frendo.ch/fonctions.html">
+<link rel="alternate" hreflang="en" href="https://frendo.ch/en/fonctions.html">
+<link rel="alternate" hreflang="de" href="https://frendo.ch/de/fonctions.html">
+<link rel="alternate" hreflang="it" href="https://frendo.ch/it/fonctions.html">
+<link rel="alternate" hreflang="es" href="https://frendo.ch/es/fonctions.html">
+<link rel="alternate" hreflang="x-default" href="https://frendo.ch/fonctions.html">
+</head>
+<body>
+<script>
+/* ---- Garde-fou de dossier -------------------------------------------------
+   L'application et le site s'appellent tous deux index.html. Depose dans le
+   mauvais depot, l'un remplace l'autre sans bruit : GitHub Desktop le montre
+   en rouge, mais une ligne rouge peut passer inapercue. Alors le fichier se
+   defend lui-meme : il connait l'adresse ou il doit vivre, et s'il se reveille
+   ailleurs il le dit au lieu de se faire passer pour l'autre. */
+(function () {
+  var h = location.hostname;
+  if (h !== "app.frendo.ch") return;
+  var d = document.createElement("div");
+  d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#8a1c13;color:#fff;"
+    + "font:600 14px/1.5 system-ui,sans-serif;padding:14px 18px;text-align:center;";
+  d.textContent = "⚠ Mauvais dossier : ceci est une page du site frendo.ch, deposee par erreur dans le depot de l'application (poster). Remettez le index.html de l'application dans poster/public.";
+  document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(d); });
+  if (document.body) document.body.appendChild(d);
+})();
+</script>
+
+<header><div class="wrap">
+  <div class="logo"></div>
+  <div class="nom serif">Frendo</div>
+  <nav>
+    <a href="/es/">Inicio</a>
+    <a href="/es/fonctions.html">Funciones</a>
+    <a href="/es/conditions.html">Condiciones</a>
+    <a href="/es/confidentialite.html">Privacidad</a>
+    <span class="langues" style="margin-left:4px;white-space:nowrap;">
+      <a href="/fonctions.html?l=fr" hreflang="fr" data-lang="fr">Français</a><span class="sep">·</span><a href="/en/fonctions.html?l=en" hreflang="en" data-lang="en">English</a><span class="sep">·</span><a href="/de/fonctions.html?l=de" hreflang="de" data-lang="de">Deutsch</a><span class="sep">·</span><a href="/it/fonctions.html?l=it" hreflang="it" data-lang="it">Italiano</a><span class="sep">·</span><span aria-current="true">Español</span>
+    </span>
+  </nav>
+</div></header>
+
+<section><div class="wrap" style="padding-top:10px;">
+  <h1 class="serif" style="font-size:clamp(26px,5vw,38px);">Todo lo que hace Frendo</h1>
+  <p class="muted" style="font-size:16.5px;margin-top:14px;max-width:580px;">
+    El detalle, función por función. Y al final, lo que Frendo todavía no hace — porque una herramienta que no admite límites no es creíble.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Publicar</h2>
+  <div class="bloc fil">
+    <h3>Un envío, todas las redes</h3>
+    <p>Escribe una vez, marca los destinos, envía. Facebook, Instagram, TikTok, YouTube, Threads, Bluesky, ficha de Google.</p>
+
+    <h3>El formato correcto, sin pensarlo</h3>
+    <p>Historia, Reel, feed: cada red tiene sus reglas de tamaño, duración y formato. Frendo las aplica por usted y le avisa antes del envío si algo no va a pasar.</p>
+
+    <h3>Fotos convertidas en vídeo</h3>
+    <p>Elija de dos a diez fotos y Frendo las monta en un vídeo vertical: fondo difuminado, zoom suave, fundidos, música a elegir. Publica un Reel sin haber abierto nunca una aplicación de edición. Se fabrica en su propio dispositivo, nada sale de ahí.</p>
+
+    <h3>El Reel de prueba de Instagram</h3>
+    <p>Una casilla que marcar, y su vídeo solo se muestra a quien no le sigue. Si engancha, Instagram se lo pasa luego a sus seguidores; si no, queda discreto. Así puede probar un formato nuevo sin imponerlo a sus clientes.</p>
+
+    <h3>El carrusel</h3>
+    <p>Las mismas fotos salen también como carrusel deslizable en Instagram, para quien prefiere la pila de imágenes al vídeo.</p>
+
+    <h3>Su firma y sus hashtags</h3>
+    <p>Escritos una vez por página, añadidos a cada publicación. No vuelve a teclearlos nunca.</p>
+
+    <h3>El comentario automático</h3>
+    <p>Dirección, horarios, enlace: Frendo los publica como comentario justo después. El pie de foto sigue siendo legible, y en Instagram el enlace se vuelve al menos copiable.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Programar</h2>
+  <div class="bloc fil">
+    <h3>El plan de batalla, su agenda de comerciante</h3>
+    <p>Dicte su frase tal como le salga — «entrega de Coca el martes a las 9» — y Frendo saca la cita: el día, la hora, el título. La encuentra en la franja del día o en la cuadrícula del mes.</p>
+
+    <h3>Recordatorios que insisten</h3>
+    <p>Elija tantos como quiera en la misma cita: una semana antes, la víspera, dos horas antes. La alarma suena hasta que la pare, y su teléfono le avisa incluso con Frendo cerrado. Para lo que vuelve cada año — el pedido de temporada, el seguro, el inventario — marque una casilla y no vuelva a pensarlo.</p>
+
+    <h3>La repetición</h3>
+    <p>Una Historia vive veinticuatro horas: la mayoría de sus clientes no la verá nunca. Configúrela para que vuelva cada dos días durante una semana, y olvídese.</p>
+
+    <h3>Incluso las redes que no saben programar</h3>
+    <p>TikTok, Threads y Bluesky no ofrecen ninguna programación, a ninguna aplicación. Frendo la hace por ellos: guarda su publicación y la deja a la hora elegida. Para usted, la casilla es la misma que en las demás redes.</p>
+
+    <h3>Incluso con la aplicación cerrada</h3>
+    <p>Es un robot el que publica, en el servidor. Su teléfono puede estar apagado.</p>
+
+    <h3>El recordatorio de lo que espera</h3>
+    <p>Al abrir Frendo, un recuadro le dice en una línea qué queda por tratar: tres mensajes, dos comentarios, una reseña. Se calla mientras escribe — nada molesta más que una ventana que se abre a mitad de frase — y «más tarde» vale dos horas, no diez segundos. Un mensaje que llega mientras está en la aplicación se anuncia con dos notas discretas.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Responder</h2>
+  <div class="bloc fil">
+    <h3>Una sola bandeja</h3>
+    <p>Messenger, mensajes privados de Instagram, comentarios bajo sus publicaciones, reseñas de Google y sus correos: todo llega al mismo sitio, y responde desde la misma pantalla.</p>
+
+    <h3>Sus correos, en la misma bandeja</h3>
+    <p>Conecte la dirección de su comercio — hasta cinco direcciones si tiene varias. La escribe, Frendo reconoce a su proveedor y rellena los ajustes solo; usted solo da la contraseña del buzón. Sus mensajes llegan junto a Messenger y las reseñas de Google, y su respuesta sale desde su propia dirección. Un correo al que ha respondido desde Frendo queda marcado como leído en su correo: no lo encuentra en negrita por la noche.</p>
+
+    <h3>Empezar de cero</h3>
+    <p>Un buzón de comercio arrastra a menudo miles de mensajes nunca abiertos — años de publicidad y de días sin tiempo. Nadie recuperará eso, y un contador que no se puede poner a cero se deja de mirar. Un botón traza una línea de salida: Frendo ya no mira nada anterior. Sus mensajes antiguos siguen intactos en su proveedor, simplemente dejan de contarse. Mueve la línea cuando quiera, o la quita.</p>
+
+    <h3>La IA escribe la respuesta por usted</h3>
+    <p>Escribe «no», y Frendo lo convierte en una respuesta completa y cortés, con el nombre del cliente y la pregunta que espera respuesta. Dicta deprisa entre dos clientes: la ortografía y la puntuación quedan arregladas. Nunca inventa un precio, una fecha ni una promesa que usted no haya escrito.</p>
+
+    <h3>Un correo no es un mensaje de Messenger</h3>
+    <p>Tres frases secas van bien en Instagram. A una candidatura recibida por correo, suenan a brusquedad. Frendo distingue solo: al cliente que escribe por Messenger, una respuesta breve y cordial; a quien escribe por correo, una carta de verdad, con el agradecimiento y la fórmula de cortesía. La misma regla de fondo en ambos casos — nada que no esté en lo que usted escribió.</p>
+
+    <h3>Las reseñas de Google: responde desde Frendo</h3>
+    <p>Todas sus reseñas llegan a la aplicación, y su respuesta sale directamente desde allí. Ninguna cuenta de Google que volver a abrir, ninguna contraseña que recordar, nada que copiar de una pantalla a otra. Una reseña señalada, una respuesta escrita, y listo — y Google destaca a los comercios que responden.</p>
+
+    <h3>Moderar en dos toques</h3>
+    <p>Ocultar un comentario fuera de lugar, borrarlo, bloquear a alguien que insulta — en Facebook igual que en Instagram, sin abrir diez pestañas.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Su ficha de Google</h2>
+  <div class="bloc fil">
+    <h3>Lo que buscan sus clientes</h3>
+    <p>La ficha de Google es lo que aparece cuando alguien busca «cerca de mí». Para un comercio de barrio suele ser lo que más rinde — y es gratis.</p>
+
+    <h3>Publicaciones y galería</h3>
+    <p>Sus novedades en la pestaña dedicada, sus vídeos en la galería — el lugar más mirado de la ficha. Frendo puede retirar automáticamente los antiguos al cabo de unos días, para que el mejor no quede enterrado bajo otros cuarenta.</p>
+
+    <h3>Los cierres excepcionales</h3>
+    <p>Un día festivo, una semana de vacaciones, un inventario: elige las fechas, la ficha lo anuncia. Sus horarios habituales no se tocan nunca — se reanudan solos al día siguiente.</p>
+
+    <h3>Cada comercio cierra cuando le toca</h3>
+    <p>Una tienda de estación abre 365 días; a veinte kilómetros, la ley cantonal obliga a cerrar los festivos. Cada comercio tiene, pues, su propia ficha, sus propias fechas y su propio botón: cerrar uno nunca cierra el otro. Y una vez enviado el cierre, Frendo relee la ficha en Google y le dice si está realmente — lo que vale es la relectura, no el envío.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Comprobar</h2>
+  <div class="bloc fil">
+    <h3>Frendo relee sus propios envíos</h3>
+    <p>Un minuto después de cada publicación, Frendo vuelve a buscarla en la red para comprobar que está realmente allí. Un punto verde y un enlace aparecen en el historial, ante sus ojos, sin tocar nada. Si la red la ha rechazado, lo sabe enseguida y no al día siguiente por un cliente.</p>
+
+    <h3>El registro de fallos</h3>
+    <p>Cuando una red rechaza algo, ve el mensaje exacto que ha devuelto, en lugar de un silencio.</p>
+
+    <h3>Retirar una publicación en todas partes</h3>
+    <p>Un precio equivocado, una foto que no encaja: un botón retira la publicación de todas las redes a las que fue — Facebook, Instagram, Threads, Bluesky, YouTube y su ficha de Google. Frendo le dice antes de empezar qué no podrá retirar, y la línea permanece en lo alto del historial hasta que la haya resuelto.</p>
+
+    <h3>Las conexiones por restablecer</h3>
+    <p>Una autorización siempre caduca algún día. Un banner se lo avisa antes de que sus publicaciones empiecen a caer en el vacío.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Entender qué funciona</h2>
+  <div class="bloc fil">
+    <h3>No contadores, una respuesta</h3>
+    <p>La mayoría de las herramientas le sirven alcance e impresiones. Halaga, pero no dice qué hacer el lunes por la mañana.</p>
+
+    <h3>Qué día, qué hora, qué formato</h3>
+    <p>Frendo compara sus propias publicaciones y calcula sus medias por formato — vídeo, foto, carrusel, texto —, por día de la semana y por franja horaria. Luego señala el mejor. En su caso, no en un comercio estadounidense puesto de ejemplo.</p>
+
+    <h3>Red por red</h3>
+    <p>Una red donde aún no tiene a nadie tiraría todas las medias hacia abajo. Por eso puede leer los resultados red por red, para comparar lo comparable.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">La inteligencia artificial, con mesura</h2>
+  <div class="bloc fil">
+    <h3>Corregir, no inventar</h3>
+    <p>El botón «Mejorar el texto» corrige la ortografía y aprieta las frases. No añade ningún producto, ningún precio, ninguna promesa que usted no haya escrito. En el escaparate de un comercio, un texto inventado es un riesgo, no un servicio.</p>
+
+    <h3>La cortesía no es una invención</h3>
+    <p>En sus respuestas a los clientes, Frendo añade el saludo, el agradecimiento y la despedida. Es tono, no información. El límite sigue siendo el mismo: ningún motivo inventado para un rechazo, ninguna fecha de reposición, ningún «le aviso en cuanto llegue» si usted no lo ha escrito.</p>
+
+    <h3>Un asistente que conoce la aplicación</h3>
+    <p>¿Una pregunta a las nueve de la noche un sábado? El botón «¿Necesita ayuda?» responde al momento. Y cuando no sabe, lo dice en lugar de inventar.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">En cinco idiomas</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Frendo sigue el idioma de su teléfono: un comerciante de Zúrich abre el enlace y lo lee todo en alemán, sin haber ajustado nada. Francés, inglés, alemán, italiano, español — la elección también se ofrece en la pantalla de acceso y queda en los ajustes para cambiarla más adelante.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    El asistente responde en su idioma, y las fechas se escriben como en su país. No es una traducción automática puesta por encima: cada frase de la aplicación se ha escrito en los cinco idiomas.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Varios comercios</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Dos tiendas, un restaurante, una sucursal: cada uno conserva sus páginas, su historial y sus estadísticas. Hasta cuatro cuentas por red están incluidas en la tarifa base — cuatro páginas de Facebook, cuatro Instagram, cuatro TikTok, y así sucesivamente.
+  </p>
+  <div class="reseaux">
+    <span class="puce">Facebook</span><span class="puce">Instagram</span><span class="puce">TikTok</span>
+    <span class="puce">YouTube</span><span class="puce">Threads</span><span class="puce">Bluesky</span>
+    <span class="puce">Ficha de Google</span>
+  </div>
+  <h3>Añadir, renombrar, retirar</h3>
+  <p class="muted" style="font-size:14.5px;">
+    Cada ficha de cuenta lleva una sola rueda dentada, discreta, junto al nombre. Abre un pequeño panel: renombrar — dos tiendas de la misma enseña suelen llamarse igual, solo el alias las distingue —, abrir el perfil o el canal y, separado abajo, retirar la cuenta de Frendo. Bajo cada red, un botón para conectar una más.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    Retirar nunca borra nada en la red: en TikTok, YouTube, Bluesky y la ficha de Google, Frendo olvida la autorización y usted la vuelve a conectar cuando quiera; en Facebook, Instagram y Threads, que llegan con una sola autorización de Meta, la página simplemente se oculta en Frendo. Una línea «Mostrar las cuentas retiradas» las devuelve.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Sin contraseña</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Introduce su dirección, recibe un enlace, hace clic: está en Frendo. Nada que recordar, nada que apuntar en un papel detrás de la caja, nada que recuperar un domingo por la noche. Y sigue conectado tres meses: abre Frendo y ya está dentro.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    También es más seguro que una contraseña. No hay ninguna que robarnos, y un enlace interceptado no vale nada: caduca a los treinta minutos y solo sirve una vez.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Qué hace falta antes de empezar</h2>
+  <p class="muted" style="font-size:14.5px;">
+    No todas las redes abren sus puertas igual, y más vale saberlo antes de registrarse que después.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    <b>Facebook e Instagram:</b> hace falta una página profesional y una cuenta de Instagram profesional vinculada a esa página. Un perfil personal de Facebook no puede usarse — Meta no lo permite a ninguna aplicación, no solo a Frendo. Crear una página es gratis y lleva cinco minutos. <b>Threads</b> sigue al Instagram al que está vinculado.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    <b>Ficha de Google:</b> hace falta una ficha de empresa. Una actividad sin local puede abrir una como «zona de servicio», pero un particular no.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    <b>TikTok, YouTube y Bluesky:</b> basta una cuenta normal, incluso personal. YouTube solo pide que exista un canal.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:12px;">
+    La aplicación lo recuerda en cada red al conectarla, y si no tiene página de Facebook se lo dice con franqueza en lugar de dejarle esperando.
+  </p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Lo que Frendo no hace</h2>
+  <p class="muted" style="font-size:14.5px;">
+    Sin exportación de sus cifras, sin comparación con las páginas de sus competidores, sin seguimiento de la publicidad de pago. Sin trabajo en equipo ni circuito de validación antes de publicar. Nada de LinkedIn, nada de X, nada de Pinterest. Y los comentarios de TikTok y YouTube, igual que las respuestas de Threads y Bluesky, se leen todavía en la aplicación de la red.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:14px;">
+    Un límite no es nuestro: TikTok no deja que ninguna aplicación elimine una publicación. Frendo se lo dice y le remite a TikTok. Ninguna herramienta lo hace mejor, y quien le prometa lo contrario no lo ha intentado.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:14px;">
+    Esta lista no está grabada en piedra. Las redes cambian cada seis meses, y Frendo las sigue: las mejoras están incluidas en la suscripción, no se pagan aparte. Si alguno de estos límites le bloquea, dígalo — así nacieron las funciones de esta página.
+  </p>
+  <p class="muted" style="font-size:14.5px;margin-top:14px;">
+    Frendo no pretende igualar a las herramientas de agencia. Hace lo que un comerciante hace de verdad — un vídeo, cinco redes, la ficha de Google al día — por el precio de un solo canal en otro sitio.
+  </p>
+  <p style="margin-top:26px;">
+    <a class="btn" href="mailto:contact@frendo.ch?subject=Pr%C3%A9venez-moi%20de%20l%27ouverture%20de%20Frendo">Avisarme de la apertura</a>
+    &nbsp;
+    <a class="btn btn-clair" href="/es/">Volver al inicio</a>
+  </p>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink);">Frendo</strong> — un servicio de FizzEat Sàrl, Rue de Fribourg 3, 1201 Ginebra, Suiza.</p>
+  <p style="margin-top:8px;">
+    <a href="/es/conditions.html">Condiciones de uso</a> ·
+    <a href="/es/confidentialite.html">Política de privacidad</a> ·
+    <a href="/es/securite.html">Comunicar un fallo</a> ·
+    <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>
+  </p>
+</div></footer>
+
+
+
+<script>
+/* Le choix de langue se memorise, pour qu'un retour au francais ne soit pas
+   renvoye aussitot vers la version precedente. */
+(function () {
+  var CLE = "frendo_site_langue";
+  var q = location.search.match(/[?&]l=(fr|en|de|it|es)/);
+  if (q) { try { localStorage.setItem(CLE, q[1]); } catch (e) {} }
+  var a = document.querySelectorAll("nav .langues a[data-lang]");
+  for (var i = 0; i < a.length; i++) {
+    a[i].addEventListener("click", function () {
+      try { localStorage.setItem(CLE, this.getAttribute("data-lang")); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>

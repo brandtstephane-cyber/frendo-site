@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frendo — Política de privacidad</title>
+<meta name="description" content="Cómo trata Frendo sus datos, incluidos los de las interfaces de Google.">
+<meta property="og:title" content="Confidentialité — Frendo">
+<meta property="og:description" content="Quelles données Frendo collecte, pourquoi, où elles sont hébergées et comment les faire supprimer.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#15171B; --ink:#E7E9ED; --muted:#8A9099; --border:#3A3F48;
+    --surface:#1E2127; --title:#AAB1BB; --grid:rgba(255,255,255,.04);
+    --accent:#4ECDC4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  body{
+    background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;background-position:-1px -1px;
+    color:var(--ink);min-height:100vh;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .serif{font-family:'Space Grotesk',Georgia,serif;letter-spacing:.01em;}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px;}
+  .logo{width:104px;height:71px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDE2IDY5MCIgd2lkdGg9IjEwMTYiIGhlaWdodD0iNjkwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEZFOUNDIi8+PHN0b3Agb2Zmc2V0PSIwLjM1IiBzdG9wLWNvbG9yPSIjOEFFODk0Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRDZENTY2Ii8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjRjlCRjUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkU3QjQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+Cgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwtMTU4KSI+PHJlY3QgeD0iNCIgICB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iODU1IiB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iOTAiICB5PSIxNTgiIHdpZHRoPSI4NDQiIGhlaWdodD0iNjkwIiByeD0iMjU1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjE2MyIgeT0iMjQzIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjUxNiIgcng9IjE3NSIgZmlsbD0iIzAyMUM0MCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0gMjQ2IDQ5NyBBIDk1IDgyIDAgMCAxIDQyNCA0OTciLz4KPHBhdGggZD0iTSA2MDAgNDk3IEEgOTUgODIgMCAwIDEgNzc4IDQ5NyIvPgo8cGF0aCBkPSJNIDM5MiA1OTIgQSAxMzIgMTAwIDAgMCAwIDYzMiA1OTIiLz4KPC9nPjwvZz4KPC9zdmc+Cg==");background-size:contain;background-repeat:no-repeat;background-position:center;}
+  a{color:var(--ink);}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;row-gap:10px;}
+  header .nom{font-size:21px;font-weight:600;color:var(--ink);}
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;flex-wrap:wrap;row-gap:8px;align-items:center;}
+  header nav a{color:var(--muted);text-decoration:none;}
+  header nav a:hover{color:var(--ink);}
+  .btn{display:inline-block;background:var(--ink);color:#15171B;padding:13px 26px;border-radius:999px;
+       font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-clair{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.15;font-weight:600;letter-spacing:-.01em;}
+  h2{font-size:clamp(21px,3.6vw,27px);font-weight:600;margin-bottom:14px;letter-spacing:-.005em;}
+  h3{font-size:16px;font-weight:600;margin-bottom:5px;}
+  p{color:var(--ink);}
+  .muted{color:var(--muted);}
+  section{padding:46px 0;border-top:1px solid var(--border);}
+  section:first-of-type{border-top:none;}
+  .grille{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:26px;}
+  .carte{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;}
+  .carte p{font-size:14px;color:var(--muted);}
+  .prix{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px;text-align:center;}
+  .prix .gros{font-size:54px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+  .prix .gros span{font-size:19px;font-weight:500;color:var(--muted);}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;}
+  td{padding:9px 0;border-bottom:1px solid var(--border);}
+  td:last-child{text-align:right;font-weight:600;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  .reseaux{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .puce{border:1px solid var(--border);border-radius:999px;padding:7px 15px;font-size:14px;color:var(--muted);}
+  footer{padding:36px 0 56px;border-top:1px solid var(--border);margin-top:26px;font-size:13.5px;color:var(--muted);}
+  footer a{color:var(--muted);}
+  .doc h2{margin-top:34px;}
+  .doc h2:first-of-type{margin-top:0;}
+  .doc p,.doc li{font-size:15px;color:var(--ink);margin-bottom:12px;}
+  .doc ul{padding-left:20px;}
+  .doc .maj{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
+  @media (max-width:760px){ header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;justify-content:center;} }
+  html, body{ overflow-x:hidden; max-width:100%; }
+  nav .langues button { background:none; border:none; padding:0 2px; cursor:pointer;
+    font:inherit; color:var(--muted); text-decoration:none; }
+  nav .langues button:hover { color:var(--ink); }
+  nav .langues button[aria-current="true"] { color:var(--accent); font-weight:600; cursor:default; }
+  nav .langues .sep { color:#4A5059; padding:0 1px; }
+</style>
+
+<link rel="canonical" href="https://frendo.ch/es/confidentialite.html">
+<link rel="alternate" hreflang="fr" href="https://frendo.ch/confidentialite.html">
+<link rel="alternate" hreflang="en" href="https://frendo.ch/en/confidentialite.html">
+<link rel="alternate" hreflang="de" href="https://frendo.ch/de/confidentialite.html">
+<link rel="alternate" hreflang="it" href="https://frendo.ch/it/confidentialite.html">
+<link rel="alternate" hreflang="es" href="https://frendo.ch/es/confidentialite.html">
+<link rel="alternate" hreflang="x-default" href="https://frendo.ch/confidentialite.html">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"></div>
+  <div class="nom serif">Frendo</div>
+  <nav>
+    <a href="/es/">Inicio</a>
+    <a href="/es/fonctions.html">Funciones</a>
+    <a href="/es/conditions.html">Condiciones</a>
+    <a href="/es/confidentialite.html">Privacidad</a>
+    <span class="langues" style="margin-left:4px;white-space:nowrap;">
+      <a href="/confidentialite.html?l=fr" hreflang="fr" data-lang="fr">Français</a><span class="sep">·</span><a href="/en/confidentialite.html?l=en" hreflang="en" data-lang="en">English</a><span class="sep">·</span><a href="/de/confidentialite.html?l=de" hreflang="de" data-lang="de">Deutsch</a><span class="sep">·</span><a href="/it/confidentialite.html?l=it" hreflang="it" data-lang="it">Italiano</a><span class="sep">·</span><span aria-current="true">Español</span>
+    </span>
+  </nav>
+</div></header>
+
+<section><div class="wrap doc">
+  <h1 class="serif" style="font-size:32px;margin-bottom:8px;">Política de privacidad</h1>
+  <p class="maj">Última actualización: 9 de diciembre de 2026</p>
+
+  <h2 class="serif">Quién trata sus datos</h2>
+  <p>Frendo es un servicio de FizzEat Sàrl, Rue de Fribourg 3, 1201 Ginebra, Suiza. Para cualquier pregunta: <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>.</p>
+
+  <h2 class="serif">Lo que recopilamos</h2>
+  <ul>
+    <li><strong>Su dirección de correo</strong>, y el nombre de su comercio si lo indica. Es todo lo que pedimos al registrarse. No guardamos ninguna contraseña: el acceso se hace mediante un enlace enviado a su dirección.</li>
+    <li><strong>Las autorizaciones de acceso a sus redes sociales</strong>, emitidas por Facebook, Instagram, TikTok, Google, Threads o Bluesky cuando las conecta. Nunca vemos sus contraseñas de esos servicios. Estas autorizaciones se conservan cifradas.</li>
+    <li><strong>Lo que publica</strong> : textos, fotos, vídeos y el historial de sus envíos.</li>
+    <li><strong>Los mensajes, comentarios y reseñas</strong> que sus clientes le envían en sus redes, leídos desde esas redes para que pueda responder.</li>
+    <li><strong>La fecha de su último acceso</strong>, que sirve para detectar las cuentas abandonadas.</li>
+  </ul>
+  <p>No utilizamos ningún rastreador publicitario ni medimos su navegación.</p>
+
+  <h2 class="serif">Para qué sirven</h2>
+  <p>Únicamente para hacer funcionar el servicio: publicar lo que pide, mostrarle sus mensajes, facturarle y escribirle cuando es necesario. Sus datos no se venden, ni se alquilan, ni se transmiten con fines publicitarios.</p>
+
+  <h2 class="serif">Dónde se alojan</h2>
+  <p>La aplicación funciona en Vercel y los archivos se guardan en Cloudflare R2. Estos proveedores pueden alojar los datos en Europa o en Estados Unidos.
+     <strong>Por tanto, no afirmamos que sus datos se almacenen en Suiza</strong> — la empresa es suiza, el alojamiento no lo es. Los correos de acceso salen a través de Resend.</p>
+
+  <h2 class="serif">Durante cuánto tiempo</h2>
+  <p>Mientras exista su cuenta. Si su suscripción se detiene, la cuenta se congela: ya no se publica nada, pero no se borra nada, y lo recupera todo si vuelve.</p>
+  <p>Una cuenta sin usar durante mucho tiempo se borra, tras tres avisos enviados a su dirección. Un solo acceso por su parte pone el contador a cero.</p>
+
+  <h2 class="serif">Sus derechos</h2>
+  <p>Puede en cualquier momento solicitar una copia de sus datos, su rectificación o su supresión, y desconectar sus redes desde la aplicación — lo que retira de inmediato nuestro acceso. Escriba a <a href="mailto:contact@frendo.ch">contact@frendo.ch</a> ; respondemos en un plazo de treinta días.</p>
+
+  <h2 class="serif">Los datos de Google en particular</h2>
+  <p>Esta sección detalla el tratamiento de los datos procedentes de las interfaces de Google (YouTube Data API y Google Business Profile API), conforme a la
+     <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">política de datos de usuario de los servicios API de Google</a>, incluidos sus requisitos de uso limitado.</p>
+
+  <p><strong>Lo que Frendo consulta.</strong> Con su autorización, y únicamente esa:</p>
+  <ul>
+    <li>la <strong>lista de sus canales de YouTube</strong> y su nombre, para mostrarle a qué canal está conectado y dejarle elegir el correcto antes de publicar;</li>
+    <li>los <strong>vídeos que ha publicado desde Frendo</strong> : su identificador y su estado, para mostrar el enlace y permitirle retirarlos;</li>
+    <li>la <strong>lista de sus fichas de empresa de Google</strong> y su nombre, para dejarle elegir cuáles reciben sus publicaciones;</li>
+    <li>los <strong>publicaciones y fotos enviadas desde Frendo</strong> en esas fichas, así como las
+        <strong>reseñas</strong> que sus clientes dejan allí, para que pueda responder.</li>
+  </ul>
+  <p>Frendo no consulta nada más: ni sus estadísticas de YouTube, ni sus comentarios, ni sus suscriptores, ni los vídeos que no haya publicado mediante Frendo, ni ningún otro dato de su cuenta de Google.</p>
+
+  <p><strong>Para qué sirven.</strong> Únicamente para hacer funcionar lo que usted pide: publicar, mostrar el estado y el enlace de sus publicaciones, retirarlas y presentarle las reseñas pendientes. Para nada más. Nunca para publicidad dirigida, nunca para elaboración de perfiles, nunca para evaluar la solvencia.</p>
+
+  <p><strong>A quién se transmiten.</strong> A nadie. Los datos de Google no se venden, ni se alquilan, ni se transmiten a intermediarios de datos, a anunciantes ni a ningún tercero. Tampoco se envían a servicios de inteligencia artificial: la función «Mejorar el texto» de Frendo solo trata el texto que usted mismo escribe, y ningún dato de Google se utiliza para desarrollar, mejorar o entrenar un modelo, ni el nuestro ni el de un tercero. Los únicos proveedores que alojan estos datos son los citados arriba, Vercel y Cloudflare, que actúan por cuenta nuestra y no les dan ningún otro uso.</p>
+
+  <p><strong>Cómo están protegidos.</strong> Los tokens de acceso emitidos por Google se conservan
+     <strong>cifrados</strong> y nunca salen de nuestros servidores: jamás se envían a su navegador. Todos los intercambios van por HTTPS. El acceso a su espacio está separado: cada cuenta solo ve sus propios datos. Las claves de cifrado y las credenciales de la aplicación se guardan en las variables protegidas de nuestro proveedor, fuera del código.</p>
+
+  <p><strong>Cuánto tiempo, y cómo borrarlos.</strong> Los tokens de Google se conservan mientras la conexión siga activa. <strong>En cuanto retira un canal de YouTube o una ficha de Google en Frendo, el token correspondiente se elimina de inmediato</strong> y Frendo deja de tener acceso. También puede revocar ese acceso en cualquier momento desde
+     <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">su cuenta de Google</a>. Al eliminar su cuenta de Frendo, todos los datos de Google vinculados se borran. Para solicitar esa supresión, escriba a <a href="mailto:contact@frendo.ch">contact@frendo.ch</a> ; respondemos en un plazo de treinta días.</p>
+
+  <h2 class="serif">Cookies</h2>
+  <p>Frendo solo guarda lo necesario para su sesión: un identificador de sesión y sus preferencias de visualización. Ninguna cookie publicitaria, ningún intercambio con terceros.</p>
+
+  <h2 class="serif">Modificaciones</h2>
+  <p>Toda modificación de este texto se publicará en esta página, con su fecha. Un cambio importante se le anunciará por correo.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink);">Frendo</strong> — un servicio de FizzEat Sàrl, Rue de Fribourg 3, 1201 Ginebra, Suiza.</p>
+  <p style="margin-top:8px;">
+    <a href="/es/conditions.html">Condiciones de uso</a> ·
+    <a href="/es/confidentialite.html">Política de privacidad</a> ·
+    <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>
+  </p>
+</div></footer>
+
+
+
+<script>
+/* Le choix de langue se memorise, pour qu'un retour au francais ne soit pas
+   renvoye aussitot vers la version precedente. */
+(function () {
+  var CLE = "frendo_site_langue";
+  var q = location.search.match(/[?&]l=(fr|en|de|it|es)/);
+  if (q) { try { localStorage.setItem(CLE, q[1]); } catch (e) {} }
+  var a = document.querySelectorAll("nav .langues a[data-lang]");
+  for (var i = 0; i < a.length; i++) {
+    a[i].addEventListener("click", function () {
+      try { localStorage.setItem(CLE, this.getAttribute("data-lang")); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body></html>
