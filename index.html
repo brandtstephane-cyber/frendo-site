@@ -33,9 +33,13 @@
   .logo{width:104px;height:71px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDE2IDY5MCIgd2lkdGg9IjEwMTYiIGhlaWdodD0iNjkwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEZFOUNDIi8+PHN0b3Agb2Zmc2V0PSIwLjM1IiBzdG9wLWNvbG9yPSIjOEFFODk0Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRDZENTY2Ii8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjRjlCRjUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkU3QjQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+Cgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwtMTU4KSI+PHJlY3QgeD0iNCIgICB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iODU1IiB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iOTAiICB5PSIxNTgiIHdpZHRoPSI4NDQiIGhlaWdodD0iNjkwIiByeD0iMjU1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjE2MyIgeT0iMjQzIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjUxNiIgcng9IjE3NSIgZmlsbD0iIzAyMUM0MCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0gMjQ2IDQ5NyBBIDk1IDgyIDAgMCAxIDQyNCA0OTciLz4KPHBhdGggZD0iTSA2MDAgNDk3IEEgOTUgODIgMCAwIDEgNzc4IDQ5NyIvPgo8cGF0aCBkPSJNIDM5MiA1OTIgQSAxMzIgMTAwIDAgMCAwIDYzMiA1OTIiLz4KPC9nPjwvZz4KPC9zdmc+Cg==");background-size:contain;background-repeat:no-repeat;background-position:center;}
   a{color:var(--ink);}
   header{padding:26px 0;}
-  header .wrap{display:flex;align-items:center;gap:14px;}
+  /* Depuis l'ajout du choix de langue, l'en-tete est plus large : sans
+     flex-wrap il debordait du cadre entre 520 et 700 px, la page devenait
+     plus large que la fenetre et TOUT le texte paraissait decale a gauche.
+     On laisse donc la barre passer a la ligne plutot que deborder. */
+  header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;row-gap:10px;}
   header .nom{font-size:21px;font-weight:600;color:var(--ink);}
-  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;}
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;flex-wrap:wrap;row-gap:8px;align-items:center;}
   header nav a{color:var(--muted);text-decoration:none;}
   header nav a:hover{color:var(--ink);}
   .btn{display:inline-block;background:var(--menthe);color:#fff;padding:13px 26px;border-radius:999px;
@@ -82,7 +86,11 @@
   .inscr button{border:none;cursor:pointer;font-family:inherit;}
   .piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
   .reponse{font-size:14px;margin-top:14px;min-height:20px;}
-  @media (max-width:520px){ header .wrap{flex-wrap:wrap;} header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;} }
+  /* En dessous de 760 px, la barre prend sa propre ligne, pleine largeur et
+     centree : plus de place pour les quatre liens et les trois langues. */
+  @media (max-width:760px){ header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;justify-content:center;} }
+  /* Garde-fou : plus rien ne peut rendre la page plus large que l'ecran. */
+  html, body{ overflow-x:hidden; max-width:100%; }
 
 /* Le choix de la langue, dans l'en-tete. Un commercant alemanique qui arrive
    ici doit pouvoir lire la page, pas deviner. */
