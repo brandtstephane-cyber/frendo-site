@@ -33,7 +33,10 @@
   header{padding:26px 0;}
   header .wrap{display:flex;align-items:center;gap:14px;}
   header .nom{font-size:21px;font-weight:600;color:var(--ink);}
-  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;}
+  /* Sans flex-wrap, la barre de navigation et les cinq langues debordaient du
+     cadre sur un telephone : la page devenait plus large que la fenetre et tout
+     le texte paraissait decale a gauche. Correction deja faite sur l accueil. */
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;flex-wrap:wrap;row-gap:8px;align-items:center;}
   header nav a{color:var(--muted);text-decoration:none;}
   header nav a:hover{color:var(--ink);}
   /* Le choix de la langue, dans l'en-tete : un commercant alemanique qui
@@ -72,7 +75,7 @@
   .doc p,.doc li{font-size:15px;color:var(--ink);margin-bottom:12px;}
   .doc ul{padding-left:20px;}
   .doc .maj{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
-  @media (max-width:520px){ header .wrap{flex-wrap:wrap;} header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;} }
+  @media (max-width:760px){ header .wrap{flex-wrap:wrap;} header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;justify-content:center;} }
   .bloc{margin-top:30px;}
   .bloc h3{font-size:15.5px;color:var(--ink);margin-top:20px;}
   .bloc p{font-size:14.5px;color:var(--muted);margin-top:4px;}

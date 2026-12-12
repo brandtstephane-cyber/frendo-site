@@ -275,4 +275,59 @@
     <lastmod>2026-12-09</lastmod>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://frendo.ch/publier-sur-tous-les-reseaux.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/post-to-all-social-networks.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/auf-allen-netzwerken-posten.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/pubblicare-su-tutti-i-social.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/publicar-en-todas-las-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/en/post-to-all-social-networks.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/post-to-all-social-networks.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/auf-allen-netzwerken-posten.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/pubblicare-su-tutti-i-social.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/publicar-en-todas-las-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/de/auf-allen-netzwerken-posten.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/post-to-all-social-networks.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/auf-allen-netzwerken-posten.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/pubblicare-su-tutti-i-social.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/publicar-en-todas-las-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/it/pubblicare-su-tutti-i-social.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/post-to-all-social-networks.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/auf-allen-netzwerken-posten.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/pubblicare-su-tutti-i-social.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/publicar-en-todas-las-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/es/publicar-en-todas-las-redes.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/post-to-all-social-networks.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/auf-allen-netzwerken-posten.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/pubblicare-su-tutti-i-social.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/publicar-en-todas-las-redes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/publier-sur-tous-les-reseaux.html"/>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.9</priority>
+  </url>
 </urlset>
