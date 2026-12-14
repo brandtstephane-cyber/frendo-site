@@ -110,6 +110,33 @@ if (trous.length) {
   ]);
 });
 
+/* Les donnees structurees doivent rester du JSON valide. Le 14 decembre 2026,
+   une correction de texte posee apres coup a traverse ce bloc et l'a casse sur
+   les cinq pages de tarifs : Google ignorait alors le prix et les questions,
+   sans que rien ne se voie a l'ecran. Une page qui s'affiche parfaitement peut
+   etre illisible pour les machines — d'ou ce controle. */
+var brisees = [];
+function parcourir(dossier) {
+  fs.readdirSync(dossier, { withFileTypes: true }).forEach(function (e) {
+    var chemin = dossier === '.' ? e.name : dossier + '/' + e.name;
+    if (e.isDirectory()) { if (e.name !== '.git') parcourir(chemin); return; }
+    if (!e.name.endsWith('.html')) return;
+    var texte = fs.readFileSync(chemin, 'utf8');
+    var re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, m;
+    while ((m = re.exec(texte))) {
+      try { JSON.parse(m[1]); } catch (err) { brisees.push(chemin + ' — ' + err.message); }
+    }
+  });
+}
+parcourir('.');
+if (brisees.length) {
+  echec('donnees structurees illisibles', brisees.concat([
+    '',
+    'Google et les assistants IA ne liront ni le prix ni les questions de ces',
+    'pages. Corrigez le bloc <script type="application/ld+json"> avant de publier.',
+  ]));
+}
+
 console.log('Vérification du site : index.html fait ' + Math.round(taille / 1024) +
   ' Ko et porte bien les marques de la vitrine. Les ' + PAGES_ATTENDUES.length +
   ' pages sont présentes, dans les cinq langues. Publication autorisée.');
