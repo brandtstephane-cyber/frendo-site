@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gérer les réseaux sociaux de plusieurs magasins — Frendo</title>
+<meta name="description" content="Chaque établissement garde ses pages, son historique et ses statistiques. Publiez dans tous d'un coup ou dans un seul. Un abonnement à 20 CHF couvre quatre comptes par réseau.">
+<meta property="og:title" content="Gérer les réseaux sociaux de plusieurs magasins — Frendo">
+<meta property="og:description" content="Chaque établissement garde ses pages, son historique et ses statistiques. Publiez dans tous d'un coup ou dans un seul. Un abonnement à 20 CHF couvre quatre comptes par réseau.">
+<meta property="og:type" content="website">
+  <meta property="og:url" content="https://frendo.ch/fonctions.html">
+  <meta property="og:locale" content="fr_CH">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#15171B; --ink:#E7E9ED; --muted:#8A9099; --border:#3A3F48;
+    --surface:#1E2127; --title:#AAB1BB; --grid:rgba(255,255,255,.04);
+    /* Le vert de Frendo, identique à celui de l'application et de l'accueil :
+       --menthe pour les traits, --menthe-vif pour le texte, qui doit rester lisible. */
+    --menthe:#17604F; --menthe-vif:#2E9C80; --accent:#2E9C80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  body{
+    background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;background-position:-1px -1px;
+    color:var(--ink);min-height:100vh;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .serif{font-family:'Space Grotesk',Georgia,serif;letter-spacing:.01em;}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px;}
+  .logo{width:104px;height:71px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDE2IDY5MCIgd2lkdGg9IjEwMTYiIGhlaWdodD0iNjkwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMEZFOUNDIi8+PHN0b3Agb2Zmc2V0PSIwLjM1IiBzdG9wLWNvbG9yPSIjOEFFODk0Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRDZENTY2Ii8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjRjlCRjUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkU3QjQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+Cgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwtMTU4KSI+PHJlY3QgeD0iNCIgICB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iODU1IiB5PSIzODQiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjU4IiByeD0iNzQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iOTAiICB5PSIxNTgiIHdpZHRoPSI4NDQiIGhlaWdodD0iNjkwIiByeD0iMjU1IiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjE2MyIgeT0iMjQzIiB3aWR0aD0iNjk2IiBoZWlnaHQ9IjUxNiIgcng9IjE3NSIgZmlsbD0iIzAyMUM0MCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNDQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0gMjQ2IDQ5NyBBIDk1IDgyIDAgMCAxIDQyNCA0OTciLz4KPHBhdGggZD0iTSA2MDAgNDk3IEEgOTUgODIgMCAwIDEgNzc4IDQ5NyIvPgo8cGF0aCBkPSJNIDM5MiA1OTIgQSAxMzIgMTAwIDAgMCAwIDYzMiA1OTIiLz4KPC9nPjwvZz4KPC9zdmc+Cg==");background-size:contain;background-repeat:no-repeat;background-position:center;}
+  a{color:var(--ink);}
+  header{padding:26px 0;}
+  header .wrap{display:flex;align-items:center;gap:14px;}
+  header .nom{font-size:21px;font-weight:600;color:var(--ink);}
+  /* Sans flex-wrap, la barre de navigation et les cinq langues debordaient du
+     cadre sur un telephone : la page devenait plus large que la fenetre et tout
+     le texte paraissait decale a gauche. Correction deja faite sur l accueil. */
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px;flex-wrap:wrap;row-gap:8px;align-items:center;}
+  header nav a{color:var(--muted);text-decoration:none;}
+  header nav a:hover{color:var(--ink);}
+  /* Le choix de la langue, dans l'en-tete : un commercant alemanique qui
+     arrive ici doit pouvoir lire la page, pas la deviner. */
+  header nav .langues button{background:none;border:none;padding:0 2px;cursor:pointer;font:inherit;color:var(--muted);text-decoration:none;}
+  header nav .langues button:hover{color:var(--ink);}
+  header nav .langues button[aria-current="true"]{color:var(--accent);font-weight:600;cursor:default;}
+  header nav .langues .sep{color:#4A5059;padding:0 1px;}
+  .btn{display:inline-block;background:var(--menthe);color:#fff;padding:13px 26px;border-radius:999px;
+       font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-clair{background:transparent;color:var(--ink);border:1.5px solid var(--menthe);}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.15;font-weight:600;letter-spacing:-.01em;}
+  h2{font-size:clamp(21px,3.6vw,27px);font-weight:600;margin-bottom:14px;letter-spacing:-.005em;}
+  h3{font-size:16px;font-weight:600;margin-bottom:5px;}
+  p{color:var(--ink);}
+  .muted{color:var(--muted);}
+  section{padding:46px 0;border-top:1px solid var(--border);}
+  section:first-of-type{border-top:none;}
+  .grille{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:26px;}
+  .carte{background:var(--surface);border:1.5px solid var(--menthe);border-radius:16px;padding:20px;}
+  .carte p{font-size:14px;color:var(--muted);}
+  .prix{background:var(--surface);border:1.5px solid var(--menthe);border-radius:20px;padding:30px;text-align:center;}
+  .prix .gros{font-size:54px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+  .prix .gros span{font-size:19px;font-weight:500;color:var(--muted);}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;}
+  td{padding:9px 0;border-bottom:1px solid var(--border);}
+  td:last-child{text-align:right;font-weight:600;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  .reseaux{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .puce{border:1px solid var(--menthe);border-radius:999px;padding:7px 15px;font-size:14px;color:var(--muted);}
+  footer{padding:36px 0 56px;border-top:1px solid var(--border);margin-top:26px;font-size:13.5px;color:var(--muted);}
+  footer a{color:var(--muted);}
+  .doc h2{margin-top:34px;}
+  .doc h2:first-of-type{margin-top:0;}
+  .doc p,.doc li{font-size:15px;color:var(--ink);margin-bottom:12px;}
+  .doc ul{padding-left:20px;}
+  .doc .maj{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
+  @media (max-width:760px){ header .wrap{flex-wrap:wrap;} header nav{margin-left:0;width:100%;gap:14px;font-size:13px;padding-top:4px;justify-content:center;} }
+  .bloc{margin-top:30px;}
+  .bloc h3{font-size:15.5px;color:var(--ink);margin-top:20px;}
+  .bloc p{font-size:14.5px;color:var(--muted);margin-top:4px;}
+  .fil{border-left:2px solid var(--menthe);padding-left:18px;}
+</style>
+
+<link rel="canonical" href="https://frendo.ch/plusieurs-magasins.html">
+<link rel="alternate" hreflang="fr" href="https://frendo.ch/plusieurs-magasins.html">
+<link rel="alternate" hreflang="en" href="https://frendo.ch/en/multiple-locations.html">
+<link rel="alternate" hreflang="de" href="https://frendo.ch/de/mehrere-standorte.html">
+<link rel="alternate" hreflang="it" href="https://frendo.ch/it/piu-negozi.html">
+<link rel="alternate" hreflang="es" href="https://frendo.ch/es/varias-tiendas.html">
+<link rel="alternate" hreflang="x-default" href="https://frendo.ch/plusieurs-magasins.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://frendo.ch/plusieurs-magasins.html#page", "url": "https://frendo.ch/plusieurs-magasins.html", "name": "Gérer les réseaux sociaux de plusieurs magasins — Frendo", "description": "Chaque établissement garde ses pages, son historique et ses statistiques. Publiez dans tous d'un coup ou dans un seul. Un abonnement à 20 CHF couvre quatre comptes par réseau.", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Frendo", "url": "https://frendo.ch/"}, "publisher": {"@id": "https://frendo.ch/#org"}}, {"@type": "FAQPage", "@id": "https://frendo.ch/plusieurs-magasins.html#faq", "mainEntity": [{"@type": "Question", "name": "Faut-il un abonnement par magasin ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, un seul. Le tarif dépend du nombre de comptes par réseau, pas du nombre d'adresses : vingt francs par mois couvrent quatre pages Facebook, quatre comptes Instagram, quatre fiches Google, et ainsi de suite."}}, {"@type": "Question", "name": "Publier pour un magasin touche-t-il les autres ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Chaque établissement a ses propres comptes et ses propres publications. Une fermeture exceptionnelle déclarée pour l'un ne ferme jamais l'autre."}}, {"@type": "Question", "name": "Peut-on envoyer la même publication dans tous les magasins d'un coup ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Vous écrivez une fois et vous cochez les établissements concernés ; chacun publie sur ses propres pages."}}]}]}</script>
+</head>
+<body>
+<script>
+/* ---- Garde-fou de dossier -------------------------------------------------
+   L'application et le site s'appellent tous deux index.html. Depose dans le
+   mauvais depot, l'un remplace l'autre sans bruit : GitHub Desktop le montre
+   en rouge, mais une ligne rouge peut passer inapercue. Alors le fichier se
+   defend lui-meme : il connait l'adresse ou il doit vivre, et s'il se reveille
+   ailleurs il le dit au lieu de se faire passer pour l'autre. */
+(function () {
+  var h = location.hostname;
+  if (h !== "app.frendo.ch") return;
+  var d = document.createElement("div");
+  d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#8a1c13;color:#fff;"
+    + "font:600 14px/1.5 system-ui,sans-serif;padding:14px 18px;text-align:center;";
+  d.textContent = "⚠ Mauvais dossier : ceci est une page du site frendo.ch, deposee par erreur dans le depot de l'application (poster). Remettez le index.html de l'application dans poster/public.";
+  document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(d); });
+  if (document.body) document.body.appendChild(d);
+})();
+</script>
+
+<header><div class="wrap">
+  <div class="logo"></div>
+  <div class="nom serif">Frendo</div>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/fonctions.html">Fonctions</a>
+      <a href="/tarifs.html">Tarifs</a>
+    <a href="/conditions.html">Conditions</a>
+    <a href="/confidentialite.html">Confidentialité</a>
+    <span class="langues" style="margin-left:4px;white-space:nowrap;"><span aria-current="true">Français</span><span class="sep">·</span><a href="/en/multiple-locations.html?l=en" hreflang="en" data-lang="en">English</a><span class="sep">·</span><a href="/de/mehrere-standorte.html?l=de" hreflang="de" data-lang="de">Deutsch</a><span class="sep">·</span><a href="/it/piu-negozi.html?l=it" hreflang="it" data-lang="it">Italiano</a><span class="sep">·</span><a href="/es/varias-tiendas.html?l=es" hreflang="es" data-lang="es">Español</a></span>
+  </nav>
+</div></header>
+<section><div class="wrap" style="padding-top:10px;">
+  <h1 class="serif" style="font-size:clamp(26px,5vw,38px);">Gérer les réseaux sociaux de plusieurs magasins</h1>
+  <p class="muted" style="font-size:16.5px;margin-top:14px;max-width:600px;">Deux adresses, trois, un entrepôt : le problème n'est pas de publier, c'est de ne pas se tromper de magasin. Dans Frendo chaque établissement est séparé — ses pages, son historique, ses chiffres — et vous choisissez à chaque fois s'il parle seul ou avec les autres.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Ce que vous faites, concrètement</h2>
+  <div class="grille"><div class="carte"><h3>Vous choisissez le magasin</h3><p>En haut de l'écran. Vous ne voyez plus que ses comptes, ses publications passées et ses résultats.</p></div><div class="carte"><h3>Vous publiez pour lui seul, ou pour tous</h3><p>Même promotion dans les deux magasins ? Vous cochez les deux. Une arrivée qui ne concerne que Genève ? Vous ne cochez que Genève.</p></div><div class="carte"><h3>Vous retrouvez chacun chez lui</h3><p>L'historique et la vérification après envoi sont propres à chaque établissement. Pas de liste commune où tout se mélange.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Les fermetures ne se contaminent pas</h2>
+  <p>C'est l'erreur qui coûte cher : annoncer une fermeture exceptionnelle et fermer tous les magasins sur Google. Dans Frendo, une fermeture appartient à un établissement et à lui seul. Les horaires habituels ne sont jamais modifiés et reprennent d'eux-mêmes à la date prévue.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Les statistiques, magasin par magasin</h2>
+  <p>Le meilleur créneau n'est pas le même d'un quartier à l'autre. Frendo compare vos propres publications, pour chaque établissement séparément, et vous dit quel format et quelle heure fonctionnent chez celui-là — pas chez un commerce cité en exemple.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Combien ça coûte pour plusieurs magasins</h2>
+  <ul style="padding-left:20px;margin-top:12px;"><li>Un seul abonnement. Ce qui compte, ce n'est pas le nombre de magasins mais le nombre de comptes branchés sur chaque réseau.</li><li>20 CHF par mois couvrent quatre comptes par réseau — quatre pages Facebook, quatre comptes Instagram, quatre fiches Google. De quoi tenir deux à quatre établissements selon vos comptes.</li><li>38 CHF jusqu'à huit comptes par réseau, 54 CHF jusqu'à douze. TVA comprise.</li><li>Au-delà de douze par réseau, écrivez-nous : on n'est plus dans le commerce de détail.</li></ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="serif">Ce que Frendo ne fait pas</h2>
+  <p>Pas de travail à plusieurs ni de circuit de validation : il n'y a pas de rôle « responsable de magasin » qui proposerait un texte à relire avant parution. Frendo est fait pour la personne qui tient l'ensemble. Et LinkedIn n'est pas encore disponible ; X et Pinterest ne sont pas prévus.</p>
+  <p style="margin-top:22px;"><a class="btn" href="/#inscription">Réserver ma place</a>
+     <a class="btn btn-clair" href="/fonctions.html" style="margin-left:8px;">Le détail, fonction par fonction</a></p>
+  <p class="muted" style="font-size:14px;margin-top:14px;">Frendo ouvre bientôt. Laissez votre adresse pour être prévenu.</p>
+</div></section>
+
+<section><div class="wrap doc">
+  <h2 class="serif">Questions fréquentes</h2>
+  <h3>Faut-il un abonnement par magasin ?</h3><p class="muted" style="font-size:15px;margin-bottom:16px;">Non, un seul. Le tarif dépend du nombre de comptes par réseau, pas du nombre d'adresses : vingt francs par mois couvrent quatre pages Facebook, quatre comptes Instagram, quatre fiches Google, et ainsi de suite.</p><h3>Publier pour un magasin touche-t-il les autres ?</h3><p class="muted" style="font-size:15px;margin-bottom:16px;">Non. Chaque établissement a ses propres comptes et ses propres publications. Une fermeture exceptionnelle déclarée pour l'un ne ferme jamais l'autre.</p><h3>Peut-on envoyer la même publication dans tous les magasins d'un coup ?</h3><p class="muted" style="font-size:15px;margin-bottom:16px;">Oui. Vous écrivez une fois et vous cochez les établissements concernés ; chacun publie sur ses propres pages.</p>
+</div></section>
+<footer><div class="wrap">
+  <p><strong style="color:var(--ink);">Frendo</strong> — un service de FizzEat Sàrl, Rue de Fribourg 3, 1201 Genève, Suisse.</p>
+  <p style="margin-top:8px;">
+    <a href="/conditions.html">Conditions d'utilisation</a> ·
+    <a href="/confidentialite.html">Politique de confidentialité</a> ·
+    <a href="/securite.html">Signaler une faille</a> ·
+    <a href="mailto:contact@frendo.ch">contact@frendo.ch</a>
+  </p>
+</div></footer>
+
+
+
+<script>
+/* Le choix de langue se memorise, pour qu'un retour au francais ne soit pas
+   renvoye aussitot vers la version precedente. */
+(function () {
+  var CLE = "frendo_site_langue";
+  var q = location.search.match(/[?&]l=(fr|en|de|it|es)/);
+  if (q) { try { localStorage.setItem(CLE, q[1]); } catch (e) {} }
+  var a = document.querySelectorAll("nav .langues a[data-lang]");
+  for (var i = 0; i < a.length; i++) {
+    a[i].addEventListener("click", function () {
+      try { localStorage.setItem(CLE, this.getAttribute("data-lang")); } catch (e) {}
+    });
+  }
+})();
+</script>
+<script>
+/* Un commercant alemanique doit lire l'allemand sans rien regler. On ne
+   redirige que depuis la version francaise, jamais contre un choix exprime,
+   et jamais les robots : eux doivent indexer l'adresse qu'ils demandent. */
+(function () {
+  var CLE = "frendo_site_langue";
+  if (/[?&]l=/.test(location.search)) return;
+  if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
+  var choix = null;
+  try { choix = localStorage.getItem(CLE); } catch (e) {}
+  if (choix) { if (choix !== "fr") location.replace("/" + choix + "/fonctions.html"); return; }
+  var n = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  if (n === "en" || n === "de" || n === "it" || n === "es") location.replace("/" + n + "/fonctions.html");
+})();
+</script>
+</body></html>

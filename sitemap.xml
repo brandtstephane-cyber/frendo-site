@@ -495,4 +495,59 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://frendo.ch/plusieurs-magasins.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/multiple-locations.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/mehrere-standorte.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/piu-negozi.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/varias-tiendas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/en/multiple-locations.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/multiple-locations.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/mehrere-standorte.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/piu-negozi.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/varias-tiendas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/de/mehrere-standorte.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/multiple-locations.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/mehrere-standorte.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/piu-negozi.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/varias-tiendas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/it/piu-negozi.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/multiple-locations.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/mehrere-standorte.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/piu-negozi.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/varias-tiendas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frendo.ch/es/varias-tiendas.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frendo.ch/en/multiple-locations.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://frendo.ch/de/mehrere-standorte.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://frendo.ch/it/piu-negozi.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://frendo.ch/es/varias-tiendas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frendo.ch/plusieurs-magasins.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
 </urlset>
