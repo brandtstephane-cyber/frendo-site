@@ -169,7 +169,7 @@ nav .langues .sep { color: #4A5059; padding: 0 1px; }
   </form>
   <p class="reponse muted" id="inscr-msg" role="status" aria-live="polite"></p>
   <p class="muted" style="font-size:13.5px;margin-top:12px;">
-    60 días de prueba gratis en el lanzamiento · sin tarjeta bancaria · sin compromiso
+    60 días de prueba gratis en el lanzamiento · sin tarjeta bancaria · sin compromiso · precios sin IVA
   </p>
   <p class="muted" style="font-size:13.5px;margin-top:16px;">
     Diseñado y desarrollado en Ginebra · soporte en español, por la persona que lo escribió
@@ -243,7 +243,7 @@ nav .langues .sep { color: #4A5059; padding: 0 1px; }
     Un precio sencillo, sin malas sorpresas.
   </p>
   <div class="prix">
-    <div class="gros">20 <span>CHF / mes</span></div>
+    <div class="gros" data-chf="20">20 <span>CHF / mes</span></div>
     <p style="margin-top:10px;font-size:15px;">Para <b>todas</b> sus redes. ¿Y en otros sitios? Vaya a mirar.</p>
     <p style="margin-top:14px;color:var(--muted);">
       Todas las redes, hasta 4 cuentas en cada una. Una tienda con una página de Facebook, un Instagram, un TikTok y una ficha de Google entra de sobra.
@@ -257,9 +257,9 @@ nav .langues .sep { color: #4A5059; padding: 0 1px; }
     </p>
   </div>
   <table>
-    <tbody><tr><td>Hasta 4 cuentas por red</td><td>20 CHF / mes</td></tr>
-    <tr><td>Hasta 8 cuentas por red</td><td>38 CHF / mes</td></tr>
-    <tr><td>Hasta 12 cuentas por red</td><td>54 CHF / mes</td></tr>
+    <tbody><tr><td>Hasta 4 cuentas por red</td><td data-chf="20">20 CHF / mes</td></tr>
+    <tr><td>Hasta 8 cuentas por red</td><td data-chf="38">38 CHF / mes</td></tr>
+    <tr><td>Hasta 12 cuentas por red</td><td data-chf="54">54 CHF / mes</td></tr>
     <tr><td>Más allá</td><td><a href="mailto:contact@frendo.ch" style="color:var(--ink);">Escríbanos</a></td></tr>
   </tbody></table>
   <p class="muted" style="font-size:14px;margin-top:18px;">
@@ -375,6 +375,49 @@ nav .langues .sep { color: #4A5059; padding: 0 1px; }
       try { localStorage.setItem(CLE, this.getAttribute("data-lang")); } catch (e) {}
     });
   }
+})();
+</script>
+
+<script>
+/* Le visiteur voit le prix dans SA monnaie, a cote du prix en francs. Taux de
+   la Banque centrale europeenne, du jour. Aucun taux n'est ecrit en dur : si
+   le service ne repond pas, rien ne s'affiche et la page reste juste. */
+(function () {
+  var PAYS = {AT:'EUR',BE:'EUR',CY:'EUR',DE:'EUR',EE:'EUR',ES:'EUR',FI:'EUR',FR:'EUR',GR:'EUR',HR:'EUR',IE:'EUR',IT:'EUR',LT:'EUR',LU:'EUR',LV:'EUR',MT:'EUR',NL:'EUR',PT:'EUR',SI:'EUR',SK:'EUR',
+             US:'USD',CA:'CAD',GB:'GBP',AU:'AUD',NZ:'NZD',JP:'JPY',SE:'SEK',NO:'NOK',DK:'DKK',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',BG:'BGN',TR:'TRY',BR:'BRL',MX:'MXN',IN:'INR',ZA:'ZAR',SG:'SGD',HK:'HKD',KR:'KRW',IL:'ILS',CN:'CNY',PH:'PHP',MY:'MYR',TH:'THB',ID:'IDR'};
+  var langue = (navigator.language || 'fr-CH');
+  var region = '';
+  try { region = (Intl.Locale ? new Intl.Locale(langue).region : '') || langue.split('-')[1] || ''; } catch (e) { region = langue.split('-')[1] || ''; }
+  var devise = PAYS[region.toUpperCase()];
+  if (!devise) return;
+  var cibles = document.querySelectorAll('[data-chf]');
+  if (!cibles.length) return;
+  fetch('https://api.frankfurter.dev/v1/latest?base=CHF&symbols=' + devise)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var taux = j && j.rates && j.rates[devise];
+      if (!taux) return;
+      cibles.forEach(function (c) {
+        var chf = Number(c.getAttribute('data-chf'));
+        if (!chf) return;
+        var m;
+        try { m = new Intl.NumberFormat(langue, { style: 'currency', currency: devise, maximumFractionDigits: 0 }).format(chf * taux); }
+        catch (e) { m = Math.round(chf * taux) + ' ' + devise; }
+        if (c.tagName === 'TD') {
+          var s = document.createElement('span');
+          s.style.cssText = 'opacity:.65;font-size:13px;';
+          s.textContent = '  ·  ' + m;
+          c.appendChild(s);
+        } else {
+          var p = document.createElement('p');
+          p.className = 'muted';
+          p.style.cssText = 'font-size:14px;margin:6px 0 0;';
+          p.textContent = "unos %s al mes".replace('%s', m);
+          c.insertAdjacentElement('afterend', p);
+        }
+      });
+    })
+    .catch(function () {});
 })();
 </script>
 </body></html>
